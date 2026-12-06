@@ -1,71 +1,80 @@
 # Zero Hour Reforged on CachyOS
 
-A guide to building Zero Hour Reforged v4.5.2 from source as a native Linux game on CachyOS and playing it from the KDE Plasma application menu. The project's site, [zerohour.gg](https://zerohour.gg/), describes Zero Hour Reforged as a fan project built on the source code that Electronic Arts released under GPL-3.0. The guide covers installation, graphics, sound and controls, game modes and computer opponents, saves and replays, LAN and online multiplayer, optional HD art, custom maps and content (total conversions are not supported), command-line switches, environment variables, tests, backups, updates, removal and troubleshooting. It requires licensed copies of Command & Conquer: Generals and Zero Hour, which the game reads in place without copying them. Its statements about v4.5.2 are checked against the project's source code and documents; Revision 53 did not build v4.5.2 or exercise LAN, online play or HD art (see [Sources and verification](#sources-and-verification)).
+A native Linux installation and reference guide for Zero Hour Reforged v4.5.2 on CachyOS with KDE Plasma. [Zero Hour Reforged](https://zerohour.gg/) is a fan project based on the source code released by Electronic Arts under GPL-3.0. Licensed copies of Command & Conquer: Generals and Zero Hour are required; the original game archives are read in place.
 
-[**Open the PDF**](Zero_Hour_Reforged_Guide.pdf) · 35 pages · 527 KiB · US Letter · Revision 53, 3 December 2026
+[**Open or download the PDF**](Zero_Hour_Reforged_Guide.pdf) · 35 pages · 527 KiB · US Letter
 
-## At a glance
+## Edition and scope
 
 | Field | Value |
 | --- | --- |
-| Edition | Revision 53 (complete edition) |
-| Date | 3 December 2026 (2026-12-03) |
-| Game | Zero Hour Reforged v4.5.2 (tag v4.5.2, commit 3248db5) |
-| Platform | CachyOS with the KDE Plasma desktop |
-| Requires | Licensed Command & Conquer: Generals and Zero Hour |
-| Pages | 35 |
-| File | [Zero_Hour_Reforged_Guide.pdf](Zero_Hour_Reforged_Guide.pdf), 539,213 bytes |
-| Format | PDF 1.7, tagged; declares PDF/UA-1 and passes the veraPDF 1.30.4 automated PDF/UA-1 checks |
+| PDF edition | Revision 53 — 3 December 2026 |
+| Package review | 6 December 2026; original PDF retained |
+| Game | v4.5.2, commit `3248db5` |
+| Platform | CachyOS, KDE Plasma |
+| Format | PDF 1.7, tagged, PDF/UA-1 declaration |
 | Language | English (en-US) |
 | Author | Ryan Musante |
-| Attachments | `Commands.txt`: every command block of the guide, by chapter; `Sources.txt`: every source address of the guide, by reference number |
-| License | [CC BY 4.0](LICENSE) for the author's text, tables, original figures and layout; third-party material is excluded (see [License](#license)) |
+| Attachments | `Commands.txt`, `Sources.txt` |
+| File size | 539,213 bytes |
+| License | [CC BY 4.0](LICENSE), with third-party exclusions below |
 
-## What's inside
+Upstream: [CnCGeneralsZH-Reforged](https://github.com/olcayseygan/CnCGeneralsZH-Reforged).
 
-| Part | Pages | Summary |
+## Contents
+
+| Part | Pages | Coverage |
 | --- | --- | --- |
-| Cover | 1 | Game version, platform, edition, author and the six parts |
-| Contents | 2 | Every chapter with its sections and start page |
-| Before you start | 3–4 | At a glance (what you need, a four-command quick start) and how to use this guide (conventions, what works with v4.5.2) |
-| Part I · Install | 5–8 | Chapters 1–2: prepare CachyOS, then download and build the game and add it to the application menu |
-| Part II · Play | 8–15 | Chapters 3–7: start the game, set up the picture, sound and controls, pick a mode and find the files the game writes |
-| Part III · Multiplayer | 16–18 | Chapters 8–9: play over a local network without a server, or online through zerohour.gg |
-| Part IV · Art, add-ons and mods | 19–21 | Chapters 10–11: add the optional HD art, and see which custom content the game accepts |
-| Part V · Command line and maintenance | 21–28 | Chapters 12–15: command-line switches and environment variables, the project's tests and packages, and backing up, updating and removing the game |
-| Part VI · Reference | 28–35 | Chapters 16–17: troubleshooting and the run worksheet, then terms, sources and verification, and the index |
+| Front matter | 1–4 | Cover, contents, prerequisites, quick start and conventions |
+| I · Install | 5–8 | System preparation, source retrieval, compilation and menu integration |
+| II · Play | 8–15 | Game-data discovery, graphics, sound, controls, game modes, profiles, saves and replays |
+| III · Multiplayer | 16–18 | LAN and online play |
+| IV · Art, add-ons and mods | 19–21 | Optional HD art and supported custom content |
+| V · Command line and maintenance | 21–28 | Switches, environment variables, tests, backups, updates and removal |
+| VI · Reference | 28–35 | Troubleshooting, printable worksheet, glossary, 76 sources and index |
 
-## Scope
+## Requirements and compatibility
 
-- Game: Zero Hour Reforged v4.5.2 (tag v4.5.2, commit 3248db5), the newest release on 3 December 2026, from the project's repository at [github.com/olcayseygan/CnCGeneralsZH-Reforged](https://github.com/olcayseygan/CnCGeneralsZH-Reforged); the Windows launcher, v2.0.7 of 30 November, still installed v4.5.2, so Windows players had the same version for LAN and online play.
-- Platform: CachyOS with the KDE Plasma desktop; other desktops work, but their menu names differ. Commands run in fish, CachyOS's default shell, or in bash.
-- Graphics: a Vulkan driver. The install command ends with `vulkan-radeon` for AMD; on Intel graphics replace it with `vulkan-intel`, and on NVIDIA delete it and keep the driver CachyOS installed.
-- Game files: licensed Command & Conquer: Generals and Zero Hour from Steam, a disc or a Windows installation, read in place and never written to; a patched 1.04 installation such as Steam's is the safer source.
-- Space and time: several gigabytes of free space and one long first build; the optional rebuilt models alone are about 8.8 GB.
-- Status with v4.5.2 on 3 December 2026, as rated on page 4: building on CachyOS fixed for GCC 15 and later but unconfirmed (the project had not yet confirmed a build on Arch); skirmish and campaigns work; LAN with any platform reported; online untested; HD art copied by hand from a Windows PC; Rise of the Reds and other mods not supported.
-- Not covered: Rise of the Reds and other mods, which the game no longer loads; the `-fps` switch; the switches for testing networks and graphics.
-- Development branch: building the unreleased `main` branch is optional; the branch changes daily, and its build cannot join v4.5.2 players.
-- Currency: release, launcher, server directory and art-release facts are as checked on 3 December 2026, when `main` stood 75 commits past v4.5.2; Chapter 15 lists what the next release changes.
+- Licensed Generals and Zero Hour installations from Steam, disc or Windows; patched 1.04 game data is preferred in the guide.
+- Vulkan-capable graphics with the appropriate GPU driver. The AMD package example is not universal; consult Chapter 1 for Intel and NVIDIA alternatives.
+- Build dependencies and sufficient storage for source, compilation and optional art. The optional rebuilt models alone are approximately 8.8 GB as reported in the original edition.
+- Commands are documented for fish and bash. The recorded shell checks used older versions and stand-ins, not a complete native installation.
+- Rise of the Reds and other total conversions are outside the supported scope of this edition.
 
-## Reading the PDF
+## Reading and using the guide
 
-- Bookmarks (30 entries) cover the front matter, the six parts, every chapter, terms, sources and the index; citations, page numbers and chapter references are clickable links, and reference numbers open their sources.
-- GitHub's in-browser PDF preview ignores links inside PDFs, so download the file to use them.
-- Print on US Letter (8.5 × 11 in); the run worksheet in Chapter 17 (page 30) is meant to be printed, one sheet per attempt.
-- Extract the two attached text files, `Commands.txt` and `Sources.txt`, with Poppler's `pdfdetach -saveall -o <dir> Zero_Hour_Reforged_Guide.pdf`, where `<dir>` is an existing folder.
+Download the PDF to use its 30 bookmarks, linked contents, citations, chapter cross-references and index. GitHub's preview may not support internal links. Print on US Letter; use fit-to-printable-area if necessary for the cover. Page 30 contains the printable run worksheet.
 
-## Sources and verification
+The two embedded text attachments can be extracted with Poppler. Use an existing absolute output directory to avoid the extraction error observed with `.` during review. In fish, from the directory containing the PDF:
 
-- The PDF lists 76 numbered references in seven groups: project releases, documents and service; build and packaging files at v4.5.2; game source files at v4.5.2; CachyOS, Arch Linux and KDE; tools and manuals; mods and media; development branch and contact. The attached `Sources.txt` lists every address.
-- Links to files in the project's repository are pinned to tag v4.5.2 at commit `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`; references 73 to 75 are pinned to commit `2f8d3cc5eeeecf30dc09f9134bf53d8412dc6da8`, where the project's `main` branch stood on 3 December 2026.
-- On 3 December 2026 the v4.5.2 tag still resolved to the pinned commit and was the newest release tag, launcher v2.0.7 installed v4.5.2, the server directory listed a server online, and the project's repository had no art release.
-- Every statement about v4.5.2 was checked again against the cited source code and documents at the pinned commit, and the option names are the ones v4.5.2 shows. Every repository file linked at that commit exists there, every package in the pacman commands exists in Arch Linux's repositories, and the other addresses answered.
-- On 3 December 2026 `main` stood 75 commits past the tag, and 21 of the 40 repository files cited at v4.5.2 were unchanged on it.
-- The final pass re-read the other addresses except references 7 (the server directory) and 59 (the KDE source file), which turned automated readers away at the time; Revision 52 recorded both as answering on 3 December 2026.
-- Every Konsole block in `Commands.txt` parses in fish 3.7.0 and bash 5.2 and ran in both shells in a throwaway home folder, with stand-ins for `sudo`, `vulkaninfo`, `ctest`, the build script and the game; the final pass fed the server listing a canned reply, the `build.local.sh` line was sourced by bash, and the PowerShell line was not run.
-- The shells used, fish 3.7.0 and bash 5.2, are older than the fish 4.9.3 and bash 5.3.20 in Arch Linux's repositories on 4 December 2026 (CachyOS builds on Arch Linux); the guide reports no run in those versions.
-- Revision 47 built and started v4.3.2 on Debian 13, whose default compiler is GCC 14; the start-up, folder-discovery, profile, staging and menu-entry files it ran are unchanged in v4.5.2, but the build script has since gained its compiler log, and C is compiled as C17 for GCC 15 and later.
-- Not yet tested for Revision 53: neither v4.5.2 nor `main` was built, and LAN, online and HD art were not exercised.
+```fish
+mkdir -p "$HOME/zh-guide-attachments"
+pdfdetach -saveall -o "$HOME/zh-guide-attachments" Zero_Hour_Reforged_Guide.pdf
+```
+
+`Commands.txt` is a reference collection, not a script to execute wholesale. Review individual blocks, prerequisites and effects before use. `Sources.txt` contains the numbered source addresses.
+
+## Evidence and limitations
+
+Revision 53 documents source checks against the pinned v4.5.2 commit `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`. Its development references 73–75 use commit `2f8d3cc5eeeecf30dc09f9134bf53d8412dc6da8`. Release, launcher, service and development observations in the edition are dated 3 December 2026, not live status guarantees.
+
+- Source and command checks are not runtime confirmation. The recorded fish 3.7.0 and bash 5.2 tests used stand-ins for system and game operations; PowerShell was not run.
+- Revision 47 built and started v4.3.2 on Debian 13. This does not establish a successful v4.5.2 CachyOS build.
+- Revision 53 did not build v4.5.2 or the development branch, or exercise LAN, online play or HD art. Treat compatibility statements accordingly.
+- The original README records automated veraPDF 1.30.4 PDF/UA-1 validation. No fresh conformance certification is claimed for this packaging review.
+- Six review passes identified improvements for a future edition. This package preserves the original PDF byte-for-byte rather than claiming those changes have been implemented. See [CHANGELOG.md](CHANGELOG.md) for the outstanding work.
+
+## File integrity
+
+```fish
+sha256sum Zero_Hour_Reforged_Guide.pdf
+```
+
+Expected SHA-256:
+
+```text
+8440987ce42f381fcb264bea595a1dbf4199e28525d409497f03fd39d955f459
+```
 
 ## Trademarks
 
@@ -86,4 +95,4 @@ Suggested attribution: “Zero Hour Reforged on CachyOS” © 2026 Ryan Musante,
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Current edition: Revision 53, 3 December 2026.
+See [CHANGELOG.md](CHANGELOG.md) for the original revision history, packaging changes and proposed next-edition work. The PDF remains Revision 53.

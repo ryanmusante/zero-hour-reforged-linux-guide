@@ -1,5 +1,22 @@
 # Changelog
 
+## Revision 54 — 6 December 2026
+
+- `design:` Rebuilt cover, semantic layout, title hierarchy, body type (10.5 pt), code (9 pt), references and three-column index. Retained teal, gold and serif/sans/mono identity. Reduced original photo placement to 6.5 inches for 308 native PPI; no upscaling.
+- `layout:` Retained six parts and all 17 chapters. Reflowed tables, chapter headers, contents and worksheet; added vector workflow diagrams, path and evidence references.
+- `commands:` Required full pinned commit verification; explicit GPU selection; build exit/executable checks; fish pipeline status checks; scoped LAN rules and reversal; safer separate online launch; matched art-hash selections; XDG/custom profile resolution; uniquely named full backups and recovery into an isolated directory; retained old build for rollback.
+- `docs:` Distinguished historical observations, upstream reports and runtime evidence. Added preflight diagnostics, installation checkpoints, command identifiers, privacy and preservation guidance, release checks and expanded printable worksheet.
+- `accessibility:` Recreated tagged semantic HTML/PDF, linked contents, named destinations, hierarchical bookmarks, table structure and photo alternative text. Independent PDF/UA-1 validation and manual screen-reader review remain outstanding.
+- `sources:` Preserved all 76 original external URLs and original Sources.txt bytes. Regenerated Commands.txt from the revised procedure definitions; historical reference observations remain dated.
+- `verify:` 46 pages rendered with MuPDF and PDFium. 33 bookmarks; 746 link annotations; 0 exact duplicate annotation coordinate/target matches; no detected out-of-page extracted text, replacement characters or invalid page-number targets. 35 command-reference blocks; 0 unmatched normalized individual command lines in text comparison (a text comparison is not execution or syntax validation).
+- `repo:` Four publication files, original LICENSE, updated README and SHA-256. PDF: 1,358,172 bytes; 46 US Letter pages. SHA-256: `4e84810641e70744e2f047c0a14898f582d530a115b448e236cadafca56657f4`.
+
+### Outstanding validation / limitations
+
+The original HTML/CSS and full-resolution photo were not supplied. This edition is a reconstruction from PDF structure and extracted content, not the original source. The installed renderer was WeasyPrint 68.0, not 70.0. Fish, qpdf and veraPDF were unavailable; changed commands, PowerShell, actual CachyOS compilation, gameplay, LAN, online, HD art, native GPU tests and screen-reader behavior were not independently tested. The worksheet remains printable instead of interactive. Some optional diagrams, fine-grained accessibility and reference checks require further review. The prior revision's historical tests are not new runtime evidence. The public archive omits private production intermediates.
+
+---
+
 Changes to *Zero Hour Reforged on CachyOS*, newest first. Entry lines take the kernel.org `subsystem: summary phrase` form, written here as `area: summary` with a lowercase area and no trailing period; change entries use the imperative mood, and `history:` lines are notes. Revision labels and dates are those printed in the PDF, except the `repo:` date, which is the packaging date.
 
 ## Packaging and review — 2026-12-06 (PDF remains Revision 53)

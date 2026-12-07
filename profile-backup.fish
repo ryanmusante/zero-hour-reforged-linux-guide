@@ -1,5 +1,5 @@
 #!/usr/bin/env fish
-# Zero Hour Reforged on CachyOS, Revision 55. Distributed with the guide under CC BY 4.0.
+# Zero Hour Reforged on CachyOS. First distributed with guide Revision 55. CC BY 4.0.
 # Run as the same user and with the same profile environment as the game. Close the game first.
 
 function fail
@@ -7,6 +7,7 @@ function fail
     exit 1
 end
 
+# Internal paths are NUL-delimited so fish preserves embedded line breaks.
 function profile_location
     set -l leaf 'Command and Conquer Generals Zero Hour Data'
     set -l location "$HOME/.local/share/$leaf"
@@ -18,19 +19,19 @@ function profile_location
         or fail 'Set ZH_USER_DATA_DIR to the absolute path used to launch the game.'
         set location "$ZH_USER_DATA_DIR"
     end
-    printf '%s\n' "$location"
+    printf '%s\0' "$location"
 end
 
 function profile_directory
-    set -l location (profile_location)
+    set -l location (profile_location | string split0)
     or exit 1
     test -d "$location"
     or fail "Profile directory does not exist: $location"
-    command realpath -- "$location"
+    command realpath $argv -- "$location"
 end
 
 function require_separate_home --argument-names profile
-    set -l relative_home (command realpath --relative-to="$profile" -- "$home_dir")
+    set -l relative_home (command realpath --zero --relative-to="$profile" -- "$home_dir" | string split0)
     or exit 1
     if test "$relative_home" != '..'; and not string match -q '../*' -- "$relative_home"
         fail 'The profile includes your home directory. Set the game profile path explicitly.'
@@ -38,7 +39,7 @@ function require_separate_home --argument-names profile
 end
 
 function backup_profile
-    set -l profile (profile_directory)
+    set -l profile (profile_directory --zero | string split0)
     or exit 1
     require_separate_home "$profile"
     set -l marker (find "$profile" -mindepth 1 -maxdepth 1 \( \
@@ -51,15 +52,15 @@ function backup_profile
     set -l special (find "$profile" ! -type f ! -type d -print -quit)
     or fail 'Could not read the entire profile.'
     if test (count $special) -gt 0
-        fail "Linked or special entry found: $special[1]. Use a separate copy of the profile with standalone files."
+        fail "Symbolic link or special file found: $special[1]. Use a separate copy of the profile with standalone files."
     end
-    set -l backup (mktemp -d -- "$home_dir/zh-backup.XXXXXXXX")
+    set -l backup (mktemp -d -- "$home_dir/zh-backup.XXXXXXXX" | string collect)
     or exit 1
     cd -- "$backup"
     or exit 1
-    tar --create --gzip --file=profile.tar.gz.partial --directory="$profile" .
+    command tar --create --gzip --file=profile.tar.gz.partial --directory="$profile" .
     and gzip --test -- profile.tar.gz.partial
-    and tar --list --gzip --file=profile.tar.gz.partial >/dev/null
+    and command tar --list --gzip --file=profile.tar.gz.partial >/dev/null
     and mv -- profile.tar.gz.partial profile.tar.gz
     and sha256sum -- profile.tar.gz > SHA256SUMS.partial
     and mv -- SHA256SUMS.partial SHA256SUMS
@@ -71,7 +72,7 @@ end
 function restore_profile --argument-names chosen
     string match -q '/*' -- "$chosen"
     or fail 'Pass the absolute path to a backup directory you created.'
-    set -l active (profile_location)
+    set -l active (profile_location | string split0)
     or exit 1
     if test -d "$active"
         require_separate_home "$active"
@@ -89,11 +90,11 @@ function restore_profile --argument-names chosen
     or exit 1
     test "$actual" = "$expected"
     or fail 'Checksum mismatch or invalid manifest. No recovery directory was created.'
-    tar --list --gzip --file=profile.tar.gz >/dev/null
+    command tar --list --gzip --file=profile.tar.gz >/dev/null
     or fail 'Could not read the archive.'
-    set -l recovery (mktemp -d -- "$home_dir/zh-recovery.XXXXXXXX")
+    set -l recovery (mktemp -d -- "$home_dir/zh-recovery.XXXXXXXX" | string collect)
     or exit 1
-    tar --extract --gzip --no-same-owner --no-same-permissions --file=profile.tar.gz --directory="$recovery"
+    command tar --extract --gzip --no-same-owner --no-same-permissions --file=profile.tar.gz --directory="$recovery"
     or fail "Recovery incomplete. Inspect $recovery before using it."
     printf '%s\n' "$recovery"
 end
@@ -101,9 +102,11 @@ end
 if not string match -q '/*' -- "$HOME"; or not test -d "$HOME"
     fail 'An existing, absolute home directory is required.'
 end
-set -g home_dir (command realpath -- "$HOME")
+set -g home_dir (command realpath --zero -- "$HOME" | string split0)
 or exit 1
 set -g umask 0077
+# User tar defaults can exclude saves even when tar reports success.
+set -gx TAR_OPTIONS ''
 switch "$argv[1]"
     case path
         test (count $argv) -eq 1; or fail 'Usage: fish profile-backup.fish path'

@@ -1,69 +1,106 @@
 # Zero Hour Reforged on CachyOS
 
-[Open the 19-page PDF](Zero_Hour_Reforged_Guide.pdf) · [Audit and revision history](CHANGELOG.md)
+[Open the 19-page guide](Zero_Hour_Reforged_Guide.pdf) · [Read the changelog](CHANGELOG.md)
 
-Revision 56, 6 December 2026. This independent guide covers the native Linux build of Zero Hour Reforged v4.5.2 on x86-64 CachyOS with KDE Plasma and fish. Ryan Musante authored the original guide.
+**Revision 56 · 6 December 2026.** Ryan Musante’s independent guide covers building and playing Zero Hour Reforged v4.5.2 on x86-64 CachyOS with KDE Plasma, fish and a working Vulkan driver. The build instructions use commit `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`. [Pinned release](https://github.com/olcayseygan/CnCGeneralsZH-Reforged/releases/tag/v4.5.2)
 
-## Start here
-
-1. Follow pages 3–7 from system preparation through an offline skirmish. The cover offers six direct routes. Page 2 links every chapter and all four figures.
-2. Use pages 8–10 to adjust the eight options tabs, check key bindings, compare difficulties and find your active profile. Pages 11–13 cover LAN, online play, custom maps and optional art.
-3. Use pages 14–17 for launch flags, isolated tests, backups, rollback and startup diagnosis. Print page 18 for a local test record. Page 19 identifies the checks performed and what still requires a gaming PC.
-
-The native Linux build reads licensed game data. Steam Zero Hour normally includes the base Generals archives. Other distributions also need access to the original Generals data. [Project FAQ](https://zerohour.gg/help) · [Pinned release](https://github.com/olcayseygan/CnCGeneralsZH-Reforged/releases/tag/v4.5.2)
+You need licensed game data for both Zero Hour and the original Generals. Steam Zero Hour normally includes the base archives in `ZH_Generals`. For other editions, have the original Generals files available when the game asks for them. [Project FAQ](https://zerohour.gg/help)
 
 ## Package contents
 
+The ZIP contains exactly **5 files**, all at its root.
+
 | File | Purpose |
 | --- | --- |
-| [Zero_Hour_Reforged_Guide.pdf](Zero_Hour_Reforged_Guide.pdf) | The 19-page illustrated guide, with linked contents, four figures and a printable test record |
-| [README.md](README.md) | Reading order, verification and backup instructions |
-| [LICENSE](LICENSE) | Creative Commons BY 4.0 terms for the guide and helper, and the SIL Open Font License for the embedded Noto fonts |
-| [CHANGELOG.md](CHANGELOG.md) | Revision history, edition comparisons and test results |
-| [profile-backup.fish](profile-backup.fish) | Find the active profile, create a verified backup, or restore to a new directory |
+| [Zero_Hour_Reforged_Guide.pdf](Zero_Hour_Reforged_Guide.pdf) | Illustrated guide, printable test sheet, embedded commands and numbered sources |
+| [README.md](README.md) | Reading order, package checks and backup instructions |
+| [LICENSE](LICENSE) | Guide and helper license, plus copyright and license notices for the embedded Noto fonts |
+| [CHANGELOG.md](CHANGELOG.md) | Release notes by guide revision, edition comparisons and audit results |
+| [profile-backup.fish](profile-backup.fish) | Locate, back up and restore a game profile |
+
+## Reading route
+
+| Pages | Task |
+| --- | --- |
+| 1–2 | Choose a route from the cover. The contents page links every chapter and all four figures. |
+| 3–7 | Prepare CachyOS, verify the release commit, build the engine, locate the retail archives and play an offline skirmish. Page 6 diagrams which files the game reads and where it writes. |
+| 8–10 | Adjust settings and shortcuts, compare AI difficulty, read the day/night timeline and find the active profile. |
+| 11–13 | Host a LAN match, join the online directory or install custom maps and optional art. Page 13 covers the separate retail installation for Rise of the Reds. |
+| 14–17 | Use launch flags and isolated tests, recover a profile, roll back an update or diagnose a startup failure. |
+| 18–19 | Print the local test record on page 18. Page 19 identifies the sources, tests performed and checks that still require a gaming PC. |
 
 ## PDF attachments
 
-Open the PDF’s **Attachments** panel for `Commands.txt` and `Sources.txt`. The command sheet contains the fish examples. The source index gives the full URLs for the numbered citations. Run command blocks in the order shown. Page 4 defines the shell variables used later in the guide.
+Extract the ZIP and open the PDF in a local reader. Its **Attachments** panel contains `Commands.txt` with fish examples organized by page and `Sources.txt` with 99 numbered references. Choose the block for your task and run its lines in order. The GPU examples are alternatives. Apply firewall or menu-removal commands only when you intend those changes. Page 4 sets the shell variables used in later examples.
 
-With Poppler installed, list the attachments and check the page count from the extracted folder.
+With Poppler installed, run these commands in the extracted directory. Expect two embedded text files and 19 US Letter pages.
 
 ```fish
 pdfdetach -list Zero_Hour_Reforged_Guide.pdf
 pdfinfo Zero_Hour_Reforged_Guide.pdf
 ```
 
-The expected results are the two text attachments and 19 US Letter pages.
-
-## Verify the PDF and backup helper
-
-Use these digests for this five-file package. The final **Package** example in the embedded command sheet refers to the earlier distribution’s separate checksum file.
+To save the two companions as plain text, run this from the extracted guide directory. It creates a fresh folder and prints its location.
 
 ```fish
-sha256sum -- Zero_Hour_Reforged_Guide.pdf profile-backup.fish
+set companions (mktemp -d -- "$PWD/guide-notes.XXXXXXXX" | string collect)
+and pdfdetach -savefile Commands.txt -o "$companions/Commands.txt" Zero_Hour_Reforged_Guide.pdf
+and pdfdetach -savefile Sources.txt -o "$companions/Sources.txt" Zero_Hour_Reforged_Guide.pdf
+and printf '%s\n' "$companions"
+```
+
+## Verify the download
+
+In the directory containing the downloaded ZIP, list its contents and test the archive. The listing should match the five names above and the test should report no errors.
+
+```fish
+unzip -Z1 zero-hour-reforged-linux-guide-rev56.zip
+unzip -t zero-hour-reforged-linux-guide-rev56.zip
+```
+
+In the extracted directory, check the PDF and backup helper against their SHA-256 release digests. Run this in fish.
+
+```fish
+printf '%s\n' \
+    '4688322a0aa8c7df8c0d09d3ef732951e40443e9901c1dbe792d14b2a015596d  Zero_Hour_Reforged_Guide.pdf' \
+    '48466374a4904ceaa29fb50789387118e6741ed3fef66ee436fc71702db97026  profile-backup.fish' | sha256sum --check --strict -
 ```
 
 Expected output
 
 ```text
-cf9cd1c56aee90fb6a5431a5f4092265b5fd5437c36e2076593778502e7e0fc7  Zero_Hour_Reforged_Guide.pdf
-53c7670010c7a18ada80bed7b4b50c793a7419746f27d58129a85ddd95058639  profile-backup.fish
+Zero_Hour_Reforged_Guide.pdf: OK
+profile-backup.fish: OK
 ```
 
-## Backup and recovery
+## Back up and restore a profile
 
-Close the game. Start in this directory with the same profile environment you used for the game. Page 15 has the full procedure. For a custom profile, use its absolute path when setting `ZH_USER_DATA_DIR`. Check the path before making a backup.
+After the first game run creates the profile, close the game. Run the helper as your desktop user from the extracted directory, with the same environment as your game launcher. An absolute `ZH_USER_DATA_DIR` selects a custom profile. If your launcher sets a relative custom path, resolve it from the launcher’s working directory and pass the equivalent absolute path to the helper. Check that the printed path contains your expected settings or saves.
 
 ```fish
 fish profile-backup.fish path
 ```
 
-The helper uses fish and the GNU coreutils, findutils, tar and gzip available on CachyOS. Run it as your desktop user. A successful backup prints a unique directory under your home. Copy both the archive and its manifest for off-drive storage. Only restore archives you made. Restore writes to a fresh directory and checks the digest before extracting. The backup routine accepts ordinary files and directories. If it finds a symbolic link, device or socket, it names the entry so you can review it separately.
+Create a backup and record the directory it prints. The helper uses fish, GNU coreutils, findutils, tar and gzip. It includes hidden files and ignores GNU tar’s `TAR_OPTIONS` preferences so an exclusion cannot silently omit saves. It stops if it finds symbolic links or special files inside the profile. Ordinary hardlinked files are supported. For off-drive storage, copy the whole backup directory, including `profile.tar.gz` and its generated `SHA256SUMS`.
+
+```fish
+set backup (fish profile-backup.fish backup | string collect)
+and printf '%s\n' "$backup"
+```
+
+If you made a backup with an earlier helper while GNU tar exclusions were active, recover it and check for a known save. A matching digest verifies the stored archive bytes. If a save is missing, create a fresh backup from the original profile with this helper.
+
+To test recovery, use the same fish session or set `backup` to the absolute path of a backup directory you created. Restore verifies the digest and extracts into a fresh directory under your home. Page 15 shows how to launch the game against that recovered profile and reload a known save.
+
+```fish
+set recovery (fish profile-backup.fish restore "$backup" | string collect)
+and printf '%s\n' "$recovery"
+```
 
 ## Credits and rights
 
-Adapted from *Zero Hour Reforged on CachyOS* by Ryan Musante, © 2026. Revision 56 builds on the illustrated Revision 53 and audited Revisions 54–55. It restores the cover treatment and two historical figures, adds an AI chart and startup decision tree, and corrects gameplay procedures. The guide and its original contributions are licensed under Creative Commons Attribution 4.0 International. [License](LICENSE) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+The guide and backup helper are distributed under Creative Commons Attribution 4.0 International. The embedded Noto Sans, Noto Serif and Noto Sans Mono subsets use the SIL Open Font License. Both license texts are in the combined license file. [LICENSE](LICENSE) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-The cover preserves the supplied crop and tint of “Dust in the wind,” a U.S. Army photograph by Spc. Brandon Bednarek. DVIDS identifies it as public domain. Use of the U.S. military imagery implies no endorsement. The embedded Noto font subsets retain their SIL Open Font License. [Photograph and credit](https://www.dvidshub.net/image/457470/dust-wind) · [DVIDS terms](https://www.dvidshub.net/about/copyright) · [Font license](LICENSE)
+The cover uses the historical crop and tint of “Dust in the wind,” a U.S. Army photograph by Spc. Brandon Bednarek. DVIDS lists the photograph as public domain. Its use implies no military endorsement. [Photograph and credit](https://www.dvidshub.net/image/457470/dust-wind) · [DVIDS terms](https://www.dvidshub.net/about/copyright)
 
-The Reforged project is independent of Electronic Arts. Game assets, quoted interface labels and all third-party trademarks retain their respective terms. Command & Conquer and Generals are trademarks of Electronic Arts. [Original EA source](https://github.com/electronicarts/CnC_Generals_Zero_Hour) · [Reforged project](https://github.com/olcayseygan/CnCGeneralsZH-Reforged)
+Reforged is independent of Electronic Arts. Command & Conquer and Generals are EA trademarks. Game assets and other third-party material retain their respective terms. [EA source release](https://github.com/electronicarts/CnC_Generals_Zero_Hour) · [Reforged project](https://github.com/olcayseygan/CnCGeneralsZH-Reforged)

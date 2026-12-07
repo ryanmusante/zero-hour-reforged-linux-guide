@@ -1,3 +1,14 @@
+Zero Hour Reforged on CachyOS
+Guide and profile-backup.fish
+
+The guide by Ryan Musante and the accompanying backup helper are distributed
+under Creative Commons Attribution 4.0 International. The license text follows.
+
+The embedded Noto font subsets are distributed under the SIL Open Font
+License 1.1. Their copyright notice and license follow the Creative Commons
+text. Cover photograph attribution and third-party credits appear in README.md
+and on page 19 of the guide.
+
 Attribution 4.0 International
 
 =======================================================================
@@ -400,7 +411,13 @@ Embedded Noto font subsets
 =======================================================================
 
 Noto Sans, Noto Serif and Noto Sans Mono
+
+Notice carried by the six embedded font subsets
+Copyright 2015 Google LLC. All Rights Reserved.
+
+Noto font package copyright notice
 Copyright 2010, 2012–2020 Google Inc. and 2015–2020 Google LLC.
+
 SIL Open Font License, Version 1.1
 
 PREAMBLE

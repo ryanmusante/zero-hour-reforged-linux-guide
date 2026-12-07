@@ -1,14 +1,107 @@
 # Changelog
 
-## Revision 56 — 6 December 2026
+This guide follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). It uses numbered guide revisions and ISO dates. Game tags such as `v4.5.2` identify the upstream software. The [audit records](#audit-records) document the evidence for each edition.
 
-The illustrated edition occupies 19 US Letter pages, including the cover, contents, figures, local test sheet and sources. It covers game v4.5.2 at commit 3248db55c8edbf7a3dc4b9ff9e497d9944f0f451.
+## Unreleased
 
-### Five-file distribution
+## Revision 56 - 2026-12-06
 
-The ZIP contains the guide PDF, README, license, changelog and fish backup helper at its root. The PDF and helper retain their audited Revision 56 bytes. The PDF’s Attachments panel contains the command sheet and numbered source index. The license file includes the embedded fonts’ copyright notice and license. [Package contents and verification](README.md)
+Game `v4.5.2`, commit `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`. The ZIP contains exactly **5 files** at its root — `Zero_Hour_Reforged_Guide.pdf`, `README.md`, `LICENSE`, `CHANGELOG.md` and `profile-backup.fish`. [Package contents](README.md#package-contents)
 
-### Historical comparison
+### Added
+
+- Added a chart of the seven AI difficulty presets on page 9 and a startup decision tree on page 17. Each figure has a direct contents link and a text alternative.
+- Added a reading route by page range, release digest checks, and examples for locating, backing up and recovering an active profile to the README.
+
+### Changed
+
+- Expanded Revision 55 from 15 to 19 pages. Restored the illustrated cover, the file-loading diagram on page 6 and the day/night timeline on page 9. The worksheet on page 18 provides 24 result fields and space for a retest. [Edition comparison](#edition-comparison)
+- Combined the Noto copyright notice and SIL Open Font License with the guide license in `LICENSE`. Its opening note identifies which works each license covers.
+- Grouped the release history by type of change. Detailed comparisons, validation results and dated review proposals are available in the [audit records](#audit-records).
+
+### Removed
+
+- Removed the standalone `Commands.txt` and `Sources.txt` from the ten-file package. Both remain in the PDF’s Attachments panel.
+- Removed the separate `FONT-LICENSE.txt` after incorporating its contents into `LICENSE`.
+- Removed the package-level `SHA256SUMS` and editable `Guide.html`. The README contains release digests. Each profile backup still creates its own `SHA256SUMS`.
+
+### Fixed
+
+- Corrected the timing and effect of night. A match opens at noon and reaches its first dusk five game minutes later. At night the fog-clearing radius shrinks by 20% and weapon range stays the same. Quick Match, Play vs AI, Direct Strike, Apocalypse and Art of Defense lock the classic cycle off. [Guide p. 9, sources 89–90](Zero_Hour_Reforged_Guide.pdf#page=9)
+- Clarified the seven AI presets from Easy (800) to Insane (4,200). Computer income depends on difficulty, community maps use retail AI and campaigns retain their scripts. [Guide p. 9, sources 91–93 and 97](Zero_Hour_Reforged_Guide.pdf#page=9)
+- Corrected the Classic/Reforged and Red Alert Style defaults in the keyboard table and the command attachment. Key Grid uses its own scheme when Grid Keys is enabled. [Guide p. 8, sources 28, 30 and 95–96](Zero_Hour_Reforged_Guide.pdf#page=8)
+- Added the LAN peer’s **Accept** action before the host starts the game. [Guide p. 11, source 99](Zero_Hour_Reforged_Guide.pdf#page=11)
+- Distinguished solo Play vs AI, which runs locally with a service-selected map, seed and opponent near the player’s Bot ELO, from relay-based Team vs AI, which uses a separate team rating. [Guide p. 12, source 98](Zero_Hour_Reforged_Guide.pdf#page=12)
+- Clarified that the replay and save switches accept filenames within the active profile, with optional extensions. [Guide p. 14, source 26](Zero_Hour_Reforged_Guide.pdf#page=14)
+- Replaced the obsolete package-manifest command in the embedded command sheet. The sheet now lists the PDF attachments and points to the README for release hashes. The helper’s header identifies Revision 55 as the edition that introduced it.
+- Clarified what to keep when removing a build on page 16 and where to open both attachments on page 19.
+- Fixed a backup and restore defect that allowed inherited `TAR_OPTIONS` exclusions to omit saves silently. Preserved exact profile paths containing line breaks. Clarified how the helper handles symbolic links, hardlinked saves and custom profile paths. [Backup and restore](README.md#back-up-and-restore-a-profile)
+- Corrected the Zero Hour and base Generals folder prompts. Omitting `-root` resumes discovery. The disc procedure now reuses one destination across media. [Guide pp. 5–6](Zero_Hour_Reforged_Guide.pdf#page=5)
+- Preserved the upstream `Release test` arguments in the low-memory test retry. The observer example pins both the map seed and the simulation seed. [Guide p. 14](Zero_Hour_Reforged_Guide.pdf#page=14)
+- Extended the six cover links across their gold page numbers and aligned the page 16 footer with the other interior pages.
+- Synchronized the online launch arguments, lightweight Git tag label and exact font copyright notice with their sources. The README now identifies optional command blocks and shows how to extract both companions.
+
+## Revision 55 - 2026-12-06
+
+The ten-file distribution covered game `v4.5.2` at the same pinned commit as Revision 56. [Revision 55 findings and verification](#revision-55-findings-and-verification)
+
+### Added
+
+- Added the fish backup helper with private backup directories, a portable digest manifest and isolated recovery.
+- Distributed editable HTML and separate command and source companions alongside the PDF. Both text companions were also embedded.
+- Added a first-run desktop route for Steam Game Mode, per-file checks for optional art and a reversible firewall rule scoped to one peer and interface.
+
+### Changed
+
+- Condensed the 46-page Revision 54 to 15 US Letter pages. Combined the cover and contents, kept each task together and placed the printable worksheet on one page.
+- Reorganized settings, launch options, game-data discovery and online play. Moved full source URLs to the text companion.
+
+### Fixed
+
+- Required a clean checkout, the full release pin, successful compilation, the executable and its overlay before reporting a successful build.
+- Corrected active-profile resolution, runtime log locations, side-by-side upgrades and rollback of the shared KDE entry.
+- Distinguished the Windows download from the native Linux build, Steam’s bundled base archives from other retail layouts, and built-in modes from external total conversions.
+
+## Revision 54 - 2026-12-06
+
+### Added
+
+- Added vector workflow diagrams, path and evidence references, preflight diagnostics, installation checkpoints, command identifiers, privacy and preservation guidance, release checks and an expanded printable worksheet.
+
+### Changed
+
+- Rebuilt the 46-page guide around six parts and 17 chapters. Reflowed tables, chapter headers and contents. Retained the teal and gold palette and serif, sans-serif and monospaced type. Set body text at 10.5 pt and code at 9 pt. The cover photograph was placed at 6.5 inches wide for 308 native PPI.
+- Rebuilt the tagged HTML and PDF with linked contents, named destinations, hierarchical bookmarks, table structure, photograph alternative text and a three-column index.
+- Distinguished upstream reports, historical observations and runtime evidence. Preserved the 76 original external URLs and the original `Sources.txt` bytes. Regenerated `Commands.txt` from the revised procedures.
+
+### Fixed
+
+- Required a full commit check, explicit GPU selection, build exit and executable checks, and fish pipeline status checks.
+- Scoped LAN firewall rules and their reversal, separated online launch, and matched the files selected for art checksums.
+- Corrected XDG and custom profile resolution. Used unique full backups, isolated recovery and an old build for rollback. [Revision 54 verification](#revision-54-verification)
+
+## Revision 53 - 2026-12-03
+
+### Added
+
+- Added `README.md`, `CHANGELOG.md` and a CC BY 4.0 `LICENSE` for publication on 2026-12-04.
+
+### Changed
+
+- Updated the published evidence for the release pin, launcher, art, package availability, service status and command examples. [Revision 53 verification](#revision-53-verification)
+- Condensed the README and clarified the guide’s scope, validation limits and attachment extraction in the 2026-12-06 packaging review. Its four-file distribution retained the original 35-page PDF and license byte for byte.
+
+## Revision 52 - 2026-12-03
+
+### Added
+
+- Recorded successful responses from the server directory (reference 7) and KDE source (reference 59). Revision 53 superseded this edition the same day. This is the only change identified in the surviving revision note.
+
+## Audit records
+
+Dates, file counts, page numbers and test results in these records apply to the named edition.
+
+### Edition comparison
 
 The review compared 41 distinct earlier guide texts spanning 318 PDF pages, then checked the 15-page Revision 55 separately. Repeat packages and two visually identical Revision 54 PDFs count once. The early editable Word guide and a separate 14-page line audit were also examined. Rendered pages distinguished working graphics from captions, table fragments and decorative rules.
 
@@ -25,32 +118,23 @@ The review compared 41 distinct earlier guide texts spanning 318 PDF pages, then
 | R54 pp. 19–21 and 31–36 | LAN and the online directory follow different paths. The staged update sequence and the diagnosis loop need different checks. | Pp. 11–12 distinguish the local ports from the online endpoint. P. 16 preserves the old-build rollback sequence. P. 17, Figure 04 turns the diagnosis loop into two launch tests with explicit branches. |
 | R53 p. 30, R54 test record and R55 p. 14 | A dedicated sheet left space for a handwritten result, an error and a retest. | P. 18 provides 24 result fields, build and profile details, and space for error, action and retest notes. |
 
-### Technical corrections
-
-- Checked the historical chart against the game timer. A match opens at noon and reaches its first dusk five game minutes later. At night the fog-clearing radius shrinks by 20%. Weapon range stays the same. Quick Match, Play vs AI, Direct Strike, Apocalypse and Art of Defense lock the classic cycle off. [Sources 89–90, guide p. 9](Zero_Hour_Reforged_Guide.pdf#page=9)
-- Verified the seven AI presets from Easy 800 to Insane 4,200. Computer income depends on difficulty, community maps use retail AI, and campaigns retain their scripts. [Sources 91–93 and 97, guide p. 9](Zero_Hour_Reforged_Guide.pdf#page=9)
-- Corrected the defaults for Classic/Reforged and Red Alert Style in both the keyboard table and the command companion. Key Grid uses its own scheme while Grid Keys is enabled. [Sources 28, 30 and 95–96, guide p. 8](Zero_Hour_Reforged_Guide.pdf#page=8)
-- Added the LAN peer’s **Accept** action before the host starts the game. Online Play vs AI starts a local skirmish with a map, seed and rating supplied by the service. Replay and save switches take filenames within the active profile, with optional extensions. [Sources 26 and 98–99, guide p. 19](Zero_Hour_Reforged_Guide.pdf#page=19)
-- Retained the release pin, asset discovery checks, fish commands, peer-scoped LAN firewall rule, isolated backup recovery and old-build rollback from Revision 55.
-
-### Verification
+### Revision 56 verification
 
 | Check | Result |
 | --- | --- |
-| Navigation | 19 pages and 19 bookmarks. All chapter links and the four direct figure links land at their intended destinations, including two different positions on p. 9. |
-| Artwork and tables | Four labelled vector figures with matching PDF/HTML alternatives, 16 semantic tables, and one historical JPEG. The source JPEG’s SHA-256 is b51e41dbde03f04fa493ea44694ef776f537b84bf1a16be76835930ac542ee78. |
-| PDF structure | veraPDF 1.30.4 passed its automated PDF/UA-1 profile with zero failed checks. All six fonts are embedded Unicode subsets. Both attachments matched the full distribution’s source and command files byte for byte. |
-| Print and copy | All 19 pages rendered through Poppler and MuPDF. The review covered margins, figure labels, link rectangles, table columns and worksheet space. All 67 printed command lines survived extraction. The 26 printed fish blocks and 14 extra examples passed syntax checks. |
-| Editable source | During the publication audit, WeasyPrint 70 rebuilt the HTML edition with both attachments. The resulting 19 page images matched the distributed PDF in a page-by-page rendering comparison. |
-| Engine and recovery | Pinned folder-selection and profile tests ran on Debian fixtures. The result was 11 tests, 138 checks and zero failures. The helper backed up and recovered a disposable profile, preserved the original and rejected a corrupt archive. |
+| Navigation | 19 pages, 19 bookmarks, 25 named destinations, 63 internal links and 114 external link annotations. The six cover shortcuts include their printed page numbers. The chapter and four direct figure links land at their destinations, including two separate locations on p. 9. |
+| Artwork and tables | Four labeled vector figures with matching PDF/HTML alternatives, 16 semantic tables, and one historical JPEG. The embedded JPEG matches the archived photograph. SHA-256 `b51e41dbde03f04fa493ea44694ef776f537b84bf1a16be76835930ac542ee78`. |
+| PDF structure | The final PDF passed all 118,473 automated PDF/UA-1 checks in veraPDF 1.30.4. Earlier Revision 56 builds passed 117,963 and 118,257 checks. All six fonts are embedded Unicode subsets. Both final attachments match their source text byte for byte. |
+| Print and copy | All 19 pages rendered through Poppler and MuPDF. The review covered margins, figure labels, link rectangles, table columns and worksheet space. All 67 printed command lines survived extraction. The 26 printed fish blocks and 15 additional examples passed syntax checks. |
+| Editable source | The publication audit reproduced all 19 page images from the HTML with WeasyPrint 70. The earlier copy edit changed pages 5, 12, 16 and 19. The final audit rendered all pages through Poppler and MuPDF, checked the cover’s clickable page numbers and measured the page 16 footer against the other interior pages. |
+| Engine and recovery | Pinned folder-selection and profile tests ran on Debian fixtures. The result was 11 tests, 138 checks and zero failures. The helper backed up and recovered disposable default, XDG and custom profiles, preserved hidden files and hardlinked saves, and rejected a corrupt archive before creating a recovery directory. A saved game survived both backup and restore with an inherited `TAR_OPTIONS=--exclude=Save`. |
+| Source references | The 99 entries include 52 references checked against files at the pinned Git commit, including their line ranges. Of the 47 other URLs, 45 returned HTTP 200 on direct checks. ModDB and SteamDB returned HTTP 403 to the automated client. Their listings were corroborated through indexed pages and the project FAQ. |
+| Five-file distribution | Both documented inventories match the archived filenames. The ZIP passed its integrity test. The README’s digest check passed on the extracted PDF and helper. The package example in the PDF attachment ran in the extracted directory. |
 | Target-machine checks | The native build stopped at its development dependency check. A complete CachyOS build, hardware rendering, licensed gameplay, HD art, live multiplayer and manual screen-reader use remain unverified. |
 
+The release retained the pinned build, asset discovery checks, fish commands, peer-scoped LAN rule, isolated recovery and old-build rollback from Revision 55.
 
-## Revision 55 — 6 December 2026
-
-The supplied Revision 54 PDF contained 46 pages. Revision 55 uses 15 US Letter pages, including the contents, worksheet and evidence page. Both editions cover game v4.5.2 at commit `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`.
-
-### Findings and fixes
+### Revision 55 findings and verification
 
 | Area | Finding in the supplied edition | Implemented change |
 | --- | --- | --- |
@@ -67,8 +151,6 @@ The supplied Revision 54 PDF contained 46 pages. Revision 55 uses 15 US Letter p
 | Navigation and sources | Overlapping contents links, two index pages, an extended printed source inventory and a worksheet whose notes continued onto another page hindered lookup | Added one contents target per destination, a return link on each following page and one bookmark per page. Put full URLs in the text companion and kept the complete writable worksheet on one page. |
 | Future editing | The prior package lacked the editable authoring source and used embedded attachments as the primary way to obtain commands | Supplied self-contained HTML and both text companions beside the PDF. Kept the two text companions embedded as well. |
 
-### Verification
-
 - Checked the Git tag against the full commit and inspected the pinned source. The public project download page listed a Windows launcher. The v4.5.2 release API listed no uploaded binaries.
 - Compiled and ran the upstream install-root and user-folder tests together using the pinned C++ sources on Debian. Eleven tests ran 138 checks with zero failures. The chooser and retail folder layouts were fixtures.
 - Ran the unmodified Linux build entry point on the audit host. Dependency preflight correctly stopped before compilation. No CachyOS pacman transaction or complete native engine build was run.
@@ -83,37 +165,25 @@ The supplied Revision 54 PDF contained 46 pages. Revision 55 uses 15 US Letter p
 
 **Target-machine checks.** Hardware rendering, audio, licensed gameplay, HD art and live multiplayer need a target installation. Page 14 gives each observed outcome its own field. The accessibility result above covers automated validation; manual assistive-technology evaluation was not performed.
 
-### Earlier editions
+### Revision 54 verification
 
-The following entries describe the historical edition or packaging pass named in each heading.
+- The four publication files were the PDF, README, changelog and license. The 46-page US Letter PDF was 1,358,172 bytes. SHA-256 `4e84810641e70744e2f047c0a14898f582d530a115b448e236cadafca56657f4`.
+- MuPDF and PDFium rendered all 46 pages. The PDF contained 33 bookmarks and 746 link annotations. The review found zero duplicate coordinate/target pairs, invalid page-number targets, replacement characters or extracted text outside the page.
+- The reviewers matched normalized lines across 35 command-reference blocks. They did not run or syntax-check the changed commands.
+- The rebuild used extracted PDF material and WeasyPrint 68.0. The original HTML/CSS, full-resolution photograph and original renderer (70.0) were unavailable. The public package contained the four publication files. The worksheet was printable.
+- Fish, qpdf and veraPDF were unavailable for this review. PowerShell, a native CachyOS build, GPU behavior, gameplay, LAN, online play, HD art and manual screen-reader use were untested. Some optional diagrams, accessibility details and references still needed review. Earlier tests apply to the editions in which they ran.
 
-## Revision 54 — 6 December 2026
+### Revision 53 verification
 
-- `design:` Rebuilt cover, semantic layout, title hierarchy, body type (10.5 pt), code (9 pt), references and three-column index. Retained teal, gold and serif/sans/mono identity. Reduced original photo placement to 6.5 inches for 308 native PPI; no upscaling.
-- `layout:` Retained six parts and all 17 chapters. Reflowed tables, chapter headers, contents and worksheet; added vector workflow diagrams, path and evidence references.
-- `commands:` Required full pinned commit verification; explicit GPU selection; build exit/executable checks; fish pipeline status checks; scoped LAN rules and reversal; safer separate online launch; matched art-hash selections; XDG/custom profile resolution; uniquely named full backups and recovery into an isolated directory; retained old build for rollback.
-- `docs:` Distinguished historical observations, upstream reports and runtime evidence. Added preflight diagnostics, installation checkpoints, command identifiers, privacy and preservation guidance, release checks and expanded printable worksheet.
-- `accessibility:` Recreated tagged semantic HTML/PDF, linked contents, named destinations, hierarchical bookmarks, table structure and photo alternative text. Independent PDF/UA-1 validation and manual screen-reader review remain outstanding.
-- `sources:` Preserved all 76 original external URLs and original Sources.txt bytes. Regenerated Commands.txt from the revised procedure definitions; historical reference observations remain dated.
-- `verify:` 46 pages rendered with MuPDF and PDFium. 33 bookmarks; 746 link annotations; 0 exact duplicate annotation coordinate/target matches; no detected out-of-page extracted text, replacement characters or invalid page-number targets. 35 command-reference blocks; 0 unmatched normalized individual command lines in text comparison (a text comparison is not execution or syntax validation).
-- `repo:` Four publication files, original LICENSE, updated README and SHA-256. PDF: 1,358,172 bytes; 46 US Letter pages. SHA-256: `4e84810641e70744e2f047c0a14898f582d530a115b448e236cadafca56657f4`.
+- The 2026-12-06 packaging review verified the original 35-page PDF and both embedded attachments. PDF SHA-256 `8440987ce42f381fcb264bea595a1dbf4199e28525d409497f03fd39d955f459`.
+- The 2026-12-03 audit checked the tag, launcher, art release and game claims against `3248db5`. All linked files existed at the pin. All packages named in the pacman examples were in the Arch repositories. Of 40 cited repository files, 21 matched `main` at `2f8d3cc`.
+- The status page (reference 8) showed the `eu1` server online on the review date. References 7 and 59 blocked automated reads during the final pass.
+- The reviewers parsed and ran the Konsole blocks with fish 3.7.0 and Bash 5.2. They used stand-ins for `sudo`, `vulkaninfo`, `ctest`, the build script and the game. They sourced the `build.local.sh` line in Bash and skipped the PowerShell line.
+- The audit did not compile `v4.5.2` or `main`, or exercise LAN, online play or HD art. The PDF records no further changes from Revision 52.
 
-### Outstanding validation / limitations
+### Proposals recorded on 2026-12-06
 
-The original HTML/CSS and full-resolution photo were not supplied. This edition is a reconstruction from PDF structure and extracted content, not the original source. The installed renderer was WeasyPrint 68.0, not 70.0. Fish, qpdf and veraPDF were unavailable; changed commands, PowerShell, actual CachyOS compilation, gameplay, LAN, online, HD art, native GPU tests and screen-reader behavior were not independently tested. The worksheet remains printable instead of interactive. Some optional diagrams, fine-grained accessibility and reference checks require further review. The prior revision's historical tests are not new runtime evidence. The public archive omits private production intermediates.
-
----
-
-Changes to *Zero Hour Reforged on CachyOS*, newest first. Entry lines take the kernel.org `subsystem: summary phrase` form, written here as `area: summary` with a lowercase area and no trailing period; change entries use the imperative mood, and `history:` lines are notes. Revision labels and dates are those printed in the PDF, except the `repo:` date, which is the packaging date.
-
-## Earlier packaging-only review of Revision 53 — 6 December 2026
-
-- repo: condense README and clarify scope, evidence limitations and attachment extraction
-- verify: confirm original PDF SHA-256, 35-page count and both embedded attachments
-- repo: retain the original PDF and LICENSE byte-for-byte; distribute exactly four files
-- history: this earlier packaging pass distributed Revision 53; the following items were its proposals for a later rebuild
-
-### Outstanding next-edition work (proposed)
+The Revision 53 packaging review made the following recommendations for a later rebuild. The P0–P2 labels are the priorities assigned at the time. Completed work appears under the revision that delivered it.
 
 - P0 — Recover semantic HTML/CSS, original cover asset and matching renderer; preserve existing tags, table associations, link relationships, bookmarks and attachments.
 - P0 — Verify pinned source before compilation, check actual build exit status, protect existing staged builds, and redesign backup, restore and rollback to avoid unintentional overwrites.
@@ -123,35 +193,11 @@ Changes to *Zero Hour Reforged on CachyOS*, newest first. Entry lines take the k
 - P1 — Obtain a higher-native-resolution cover crop, preserve attribution and avoid artificial upscaling.
 - P1 — Standardize XDG and build paths, harden desktop-entry generation, align checksum file selection, and clarify stable/development update procedures.
 - P1 — Add installation checkpoints, expected outcomes, reversible configuration and diagnostic verification; synchronize embedded commands with the guide.
-- P2 — Refine tables, running headers, functional vector diagrams, worksheet design, rights metadata and reading pathways without sacrificing accessibility.
+- P2 — Refine tables, running headers, functional vector diagrams, worksheet design, rights metadata and reading pathways while preserving accessibility.
 - P2 — Revalidate PDF/UA, manually inspect reading order and test command copying, cross-renderer behavior, all links, page geometry and release metadata.
-- history: original HTML/CSS and full-resolution photograph were not supplied; independent agents, a fresh veraPDF run and actual gameplay validation were unavailable during review
 
-## Revision 53 — 2026-12-03
+The original HTML/CSS and full-resolution photograph were unavailable to that review. That packaging pass included no independent second review, fresh veraPDF run or gameplay validation.
 
-PDF: `Zero_Hour_Reforged_Guide.pdf` · 35 pages · SHA-256 `8440987ce42f381fcb264bea595a1dbf4199e28525d409497f03fd39d955f459`
+### Earlier evidence
 
-- repo: add README, CHANGELOG and CC BY 4.0 LICENSE for GitHub (2026-12-04)
-- verify: recheck tag, launcher and art release on 2026-12-03
-- verify: check the status page (ref 8) still shows the eu1 server online
-- verify: recheck every v4.5.2 statement against the cited sources at 3248db5
-- verify: confirm every repo file linked at 3248db5 exists
-- verify: confirm every package in the pacman commands is in Arch's repos
-- verify: find 21 of 40 cited repo files unchanged on main at 2f8d3cc
-- verify: skip refs 7 and 59 in the final pass (they blocked automated reads)
-- verify: parse and run each Konsole block in fish 3.7.0 and bash 5.2
-- verify: use stand-ins for sudo, vulkaninfo, ctest, build script and game
-- verify: source the build.local.sh line in bash; skip the PowerShell line
-- test: note no v4.5.2 or main build was made
-- test: note LAN, online and HD art were not exercised
-- history: no other change since Revision 52 is recorded in this PDF
-
-## Revision 52 — 2026-12-03
-
-- verify: record refs 7 (server directory) and 59 (KDE source) as answering
-- history: superseded the same day; no other change is recorded in this PDF
-
-## Earlier revisions
-
-- test: build and start v4.3.2 on Debian 13 in Revision 47 (date not printed)
-- history: earlier revisions are not otherwise recorded in this PDF
+Revision 53 records that Revision 47 built and started game `v4.3.2` on Debian 13. The release date was unrecorded. Other early comparisons in this changelog come from the [recovered editions](#edition-comparison).

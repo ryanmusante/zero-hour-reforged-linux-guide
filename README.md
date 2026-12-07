@@ -1,98 +1,76 @@
 # Zero Hour Reforged on CachyOS
 
-A native Linux installation and reference guide for Zero Hour Reforged v4.5.2 on CachyOS with KDE Plasma. [Zero Hour Reforged](https://zerohour.gg/) is a fan project based on the source code released by Electronic Arts under GPL-3.0. Licensed copies of Command & Conquer: Generals and Zero Hour are required; the original game archives are read in place.
+[Open the 19-page PDF](Zero_Hour_Reforged_Guide.pdf) · [Read or edit the offline HTML edition](Guide.html) · [Audit and revision history](CHANGELOG.md)
 
-[**Open or download the PDF**](Zero_Hour_Reforged_Guide.pdf) · 46 pages · 1,326 KiB · US Letter
+Revision 56, 6 December 2026. This independent guide covers the native Linux build of Zero Hour Reforged v4.5.2 on x86-64 CachyOS with KDE Plasma and fish. Ryan Musante authored the original guide.
 
-## Edition and scope
+## Start here
 
-| Field | Value |
+1. Follow pages 3–7 from system preparation through an offline skirmish. The cover offers six direct routes. Page 2 links every chapter and all four figures.
+2. Use pages 8–10 to adjust the eight options tabs, check key bindings, compare difficulties and find your active profile. Pages 11–13 cover LAN, online play, custom maps and optional art.
+3. Use pages 14–17 for launch flags, isolated tests, backups, rollback and startup diagnosis. Print page 18 for a local test record. Page 19 identifies the checks performed and what still requires a gaming PC.
+
+The native Linux build reads licensed game data. Steam Zero Hour normally includes the base Generals archives. Other distributions also need access to the original Generals data. [Project FAQ](https://zerohour.gg/help) · [Pinned release](https://github.com/olcayseygan/CnCGeneralsZH-Reforged/releases/tag/v4.5.2)
+
+## Package contents
+
+| File | Purpose |
 | --- | --- |
-| PDF edition | Revision 54 — 6 December 2026 |
-| Package review | 6 December 2026; rebuilt PDF |
-| Game | v4.5.2, commit `3248db5` |
-| Platform | CachyOS, KDE Plasma |
-| Format | PDF 1.7, tagged, PDF/UA-1 declaration (not independently revalidated) |
-| Language | English (en-US) |
-| Author | Ryan Musante |
-| Attachments | `Commands.txt`, `Sources.txt` |
-| File size | 1,358,172 bytes |
-| License | [CC BY 4.0](LICENSE), with third-party exclusions below |
+| [Zero_Hour_Reforged_Guide.pdf](Zero_Hour_Reforged_Guide.pdf) | US Letter guide with linked contents, bookmarks, source links and a one-page run record |
+| [Guide.html](Guide.html) | Editable offline edition with the historical photograph, four vector figures and print stylesheet embedded |
+| [Commands.txt](Commands.txt) | Page-keyed fish commands, optional procedures and extended play notes |
+| [Sources.txt](Sources.txt) | Numbered source URLs, including the pinned engine files and selected upstream tests |
+| [profile-backup.fish](profile-backup.fish) | Resolve the active profile, create a verified full backup or restore an isolated copy |
+| [CHANGELOG.md](CHANGELOG.md) | Findings, fixes, validation scope and earlier revision history |
+| [LICENSE](LICENSE) / [FONT-LICENSE.txt](FONT-LICENSE.txt) | Guide license and notices for the embedded Noto font subsets |
+| [SHA256SUMS](SHA256SUMS) | Integrity manifest for all other files in this directory |
 
-Upstream: [CnCGeneralsZH-Reforged](https://github.com/olcayseygan/CnCGeneralsZH-Reforged).
+Open the PDF in a local reader for navigation and attachments. The PDF embeds copies of `Commands.txt` and `Sources.txt`. The ZIP also supplies these as ordinary files. Run individual command blocks in their documented order. Page 4 defines the shell paths used in later examples.
 
-## Contents
+## Verification
 
-| Part | Coverage |
-| --- | --- |
-| Front matter | Cover, linked contents, prerequisites, quick start, evidence and path conventions |
-| I · Install | System preparation, source verification, compilation and menu integration |
-| II · Play | Game-data discovery, graphics, sound, controls, game modes, profiles, saves and replays |
-| III · Multiplayer | LAN and online play, restricted firewall scope, separate launcher guidance |
-| IV · Art, add-ons and mods | Optional HD art and consistent checksum verification |
-| V · Command line and maintenance | Switches, environment, tests, unique backups, staged recovery, updates and removal |
-| VI · Reference | Troubleshooting, 21-check worksheet, glossary, 76 references, verification and index |
-
-## Requirements and compatibility
-
-- Licensed Generals and Zero Hour installations from Steam, disc or Windows; patched 1.04 game data is preferred in the guide.
-- Vulkan-capable graphics with the appropriate GPU driver. The AMD package example is not universal; consult Chapter 1 for Intel and NVIDIA alternatives.
-- Build dependencies and sufficient storage for source, compilation and optional art. The optional rebuilt models alone are approximately 8.8 GB as reported in the original edition.
-- Revision 54 uses fish for Linux commands, with PowerShell and configuration-file examples separately labelled. The original command tests do not cover changed commands.
-- Rise of the Reds and other total conversions are outside the supported scope of this edition.
-
-## Reading and using the guide
-
-Download the PDF to use its 33 bookmarks, linked contents, citations, chapter cross-references and index. GitHub's preview may not support internal links. Print on US Letter; use fit-to-printable-area if necessary for the cover. Chapter 17 contains the printable run worksheet.
-
-The two embedded text attachments can be extracted with Poppler. Use an existing absolute output directory to avoid the extraction error observed with `.` during review. In fish, from the directory containing the PDF:
+From this extracted directory, verify the complete release.
 
 ```fish
-mkdir -p "$HOME/zh-guide-attachments"
-pdfdetach -saveall -o "$HOME/zh-guide-attachments" Zero_Hour_Reforged_Guide.pdf
+sha256sum --check SHA256SUMS
 ```
 
-`Commands.txt` is a reference collection, not a script to execute wholesale. Review individual blocks, prerequisites and effects before use. `Sources.txt` contains the numbered source addresses.
-
-## Evidence and limitations
-
-Revision 53 documents source checks against the pinned v4.5.2 commit `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`. Its development references 73–75 use commit `2f8d3cc5eeeecf30dc09f9134bf53d8412dc6da8`. Release, launcher, service and development observations in the edition are dated 3 December 2026, not live status guarantees.
-
-- Source and command checks are not runtime confirmation. The recorded fish 3.7.0 and bash 5.2 tests used stand-ins for system and game operations; PowerShell was not run.
-- Revision 47 built and started v4.3.2 on Debian 13. This does not establish a successful v4.5.2 CachyOS build.
-- Revision 53 did not build v4.5.2 or the development branch, or exercise LAN, online play or HD art. Treat compatibility statements accordingly.
-- The original README records automated veraPDF 1.30.4 PDF/UA-1 validation. Revision 54 was rebuilt as a tagged PDF with a PDF/UA-1 declaration; independent conformance validation and screen-reader tests were not available.
-- Revision 54 implements a substantial semantic rebuild, legibility and workflow improvements, command corrections, synchronized attachments and regenerated navigation. The original authoring source was not supplied; the reconstruction is not a guarantee of exact semantic equivalence. See [CHANGELOG.md](CHANGELOG.md) for completed work and outstanding tests.
-
-## File integrity
+Each listed file should report `OK`. With Poppler installed, check the PDF metadata and list its attachments.
 
 ```fish
-sha256sum Zero_Hour_Reforged_Guide.pdf
+pdfinfo Zero_Hour_Reforged_Guide.pdf
+pdfdetach -list Zero_Hour_Reforged_Guide.pdf
 ```
 
-Expected SHA-256:
+Expected values include 19 pages, 612 × 792 pt, `Tagged: yes`, and two text attachments. The included PDF SHA-256 is `cf9cd1c56aee90fb6a5431a5f4092265b5fd5437c36e2076593778502e7e0fc7`.
 
-```text
-4e84810641e70744e2f047c0a14898f582d530a115b448e236cadafca56657f4
+## Backup and recovery
+
+Close the game. Start in this directory with the same profile environment you used for the game. Page 15 has the full procedure. For a custom profile, use its absolute path when setting `ZH_USER_DATA_DIR`. Check the path before making a backup.
+
+```fish
+fish profile-backup.fish path
 ```
 
-## Trademarks
+The helper uses fish and the GNU coreutils, findutils, tar and gzip available on CachyOS. Run it as your desktop user. A successful backup prints a unique directory under your home. Copy both the archive and its manifest for off-drive storage. Only restore archives you made. Restore writes to a fresh directory and checks the digest before extracting. The backup routine accepts ordinary files and directories. If it finds a symbolic link, device or socket, it names the entry so you can review it separately.
 
-Product and company names are trademarks of their respective owners. Command & Conquer and EA are trademarks of Electronic Arts Inc. CachyOS is a registered European Union trademark owned by Peter Jung on behalf of the CachyOS project. Steam is a trademark of Valve Corporation. KDE is a registered trademark of KDE e.V. Vulkan is a registered trademark of the Khronos Group Inc. Direct3D, PowerShell and Windows are trademarks of the Microsoft group of companies. Linux is the registered trademark of Linus Torvalds in the U.S. and other countries. Arch Linux is a trademark of Levente Polyák and Judd Vinet on behalf of Arch Linux. AMD is a trademark of Advanced Micro Devices, Inc. Intel is a trademark of Intel Corporation or its subsidiaries. NVIDIA is a trademark of NVIDIA Corporation. Names are used only to identify the products and organizations concerned; their use does not imply affiliation with or endorsement by their owners.
+## Rebuild the PDF
 
-## License
+`Guide.html` contains the editable text, links, CSS, original JPEG and all four SVG figures. Open it directly in a browser for offline reading. For a matching print layout, use WeasyPrint 70.0 and installed Noto Sans, Noto Serif and Noto Sans Mono fonts. The example writes a separate PDF. Update the text companions if you edit their corresponding examples or references.
 
-Text, tables, original figures and layout © 2026 Ryan Musante, licensed under [CC BY 4.0](LICENSE) (Creative Commons Attribution 4.0 International).
+```fish
+weasyprint --pdf-variant pdf/ua-1 \
+    --attachment Commands.txt --attachment-relationship Supplement \
+    --attachment Sources.txt --attachment-relationship Supplement \
+    Guide.html Guide-rebuilt.pdf
+```
 
-The license does not cover third-party material:
+Check page geometry, bookmark destinations and accessibility again after editing. The distributed PDF passed veraPDF 1.30.4’s automated PDF/UA-1 checks. Manual screen-reader testing and a complete CachyOS game build or play session remain outside the recorded tests.
 
-- The cover photograph on page 1, a cropped and tinted strip of “Dust in the wind” (20 April 2011), a U.S. Army photograph by Spc. Brandon Bednarek ([DVIDS image 457470](https://www.dvidshub.net/image/457470)), credited on the cover and in Sources and verification. DVIDS marks it public domain, and its use is subject to the [DVIDS copyright terms](https://www.dvidshub.net/about/copyright); the appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.
-- Interface labels, messages and program output quoted from Zero Hour Reforged (throughout the guide), which remain under their owners' terms.
+## Credits and rights
 
-Product names, logos and trademarks are not licensed. The embedded font subsets (Open Sans, Noto Serif and DejaVu Sans Mono) remain under their own licenses.
+Adapted from *Zero Hour Reforged on CachyOS* by Ryan Musante, © 2026. Revision 56 builds on the illustrated Revision 53 and audited Revisions 54–55. It restores the cover treatment and two historical figures, adds an AI chart and startup decision tree, and corrects gameplay procedures. The guide and its original contributions are licensed under Creative Commons Attribution 4.0 International. [License](LICENSE) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-Suggested attribution: “Zero Hour Reforged on CachyOS” © 2026 Ryan Musante, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Link the title to this repository as the source and indicate if changes were made.
+The cover preserves the supplied crop and tint of “Dust in the wind,” a U.S. Army photograph by Spc. Brandon Bednarek. DVIDS identifies it as public domain. Use of the U.S. military imagery implies no endorsement. The embedded Noto font subsets retain their SIL Open Font License. [Photograph and credit](https://www.dvidshub.net/image/457470/dust-wind) · [DVIDS terms](https://www.dvidshub.net/about/copyright) · [Font license](FONT-LICENSE.txt)
 
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md) for the revision history, implemented changes and outstanding validation. The PDF is Revision 54.
+The Reforged project is independent of Electronic Arts. Game assets, quoted interface labels and all third-party trademarks retain their respective terms. Command & Conquer and Generals are trademarks of Electronic Arts. [Original EA source](https://github.com/electronicarts/CnC_Generals_Zero_Hour) · [Reforged project](https://github.com/olcayseygan/CnCGeneralsZH-Reforged)

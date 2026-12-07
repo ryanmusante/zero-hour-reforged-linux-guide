@@ -42,29 +42,34 @@ function backup_profile
     set -l profile (profile_directory --zero | string split0)
     or exit 1
     require_separate_home "$profile"
-    set -l marker (find "$profile" -mindepth 1 -maxdepth 1 \( \
-        -type f \( -iname Options.ini -o -iname Registry.ini \) -o \
-        -type d \( -iname Save -o -iname ReforgedArt \) \) -print -quit)
+    builtin cd -- "$profile"
+    or exit 1
+    set -l marker (command find . -mindepth 1 -maxdepth 3 \( \
+        -type f \( -ipath './Options.ini' -o -ipath './Registry.ini' -o -ipath './Hotkeys.ini' \
+            -o -ipath './HotkeysGrid.ini' -o -ipath './HotkeysRedAlert.ini' \
+            -o -ipath './Maps/*/*.map' -o -ipath './Replays/*.rep' -o -ipath './ArchivedReplays/*.rep' \) -o \
+        -type d \( -ipath './Save' -o -ipath './ReforgedArt' \) \) -print -quit)
     or fail 'Could not read the profile directory.'
     if test (count $marker) -eq 0
-        fail 'No game settings, Save or ReforgedArt directory found. Check the active profile after a first run.'
+        fail 'No game settings, saves, replays, maps or ReforgedArt found. Check the active profile path.'
     end
-    set -l special (find "$profile" ! -type f ! -type d -print -quit)
+    set -l special (command find "$profile" ! -type f ! -type d -print -quit)
     or fail 'Could not read the entire profile.'
     if test (count $special) -gt 0
         fail "Symbolic link or special file found: $special[1]. Use a separate copy of the profile with standalone files."
     end
-    set -l backup (mktemp -d -- "$home_dir/zh-backup.XXXXXXXX" | string collect)
+    set -l backup (command mktemp -d -- "$home_dir/zh-backup.XXXXXXXX" | string collect)
     or exit 1
-    cd -- "$backup"
+    builtin cd -- "$backup"
     or exit 1
-    command tar --create --gzip --file=profile.tar.gz.partial --directory="$profile" .
-    and gzip --test -- profile.tar.gz.partial
+    command tar --create --gzip --format=posix --xattrs --xattrs-include='user.*' \
+        --file=profile.tar.gz.partial --directory="$profile" .
+    and command gzip --test -- profile.tar.gz.partial
     and command tar --list --gzip --file=profile.tar.gz.partial >/dev/null
-    and mv -- profile.tar.gz.partial profile.tar.gz
-    and sha256sum -- profile.tar.gz > SHA256SUMS.partial
-    and mv -- SHA256SUMS.partial SHA256SUMS
-    and sha256sum --check --strict --status SHA256SUMS
+    and command mv -- profile.tar.gz.partial profile.tar.gz
+    and command sha256sum -- profile.tar.gz > SHA256SUMS.partial
+    and command mv -- SHA256SUMS.partial SHA256SUMS
+    and command sha256sum --check --strict --status SHA256SUMS
     or fail "Backup incomplete. Inspect $backup before using it."
     printf '%s\n' "$backup"
 end
@@ -77,7 +82,7 @@ function restore_profile --argument-names chosen
     if test -d "$active"
         require_separate_home "$active"
     end
-    cd -- "$chosen"
+    builtin cd -- "$chosen"
     or exit 1
     for file in profile.tar.gz SHA256SUMS
         if not test -f "$file"; or test -L "$file"
@@ -86,16 +91,21 @@ function restore_profile --argument-names chosen
     end
     # Compare exactly one manifest entry. Only this fixed archive name is accepted.
     set -l expected (string collect < SHA256SUMS)
-    set -l actual (sha256sum -- profile.tar.gz)
+    set -l actual (command sha256sum -- profile.tar.gz)
     or exit 1
     test "$actual" = "$expected"
     or fail 'Checksum mismatch or invalid manifest. No recovery directory was created.'
     command tar --list --gzip --file=profile.tar.gz >/dev/null
     or fail 'Could not read the archive.'
-    set -l recovery (mktemp -d -- "$home_dir/zh-recovery.XXXXXXXX" | string collect)
+    set -l recovery (command mktemp -d -- "$home_dir/zh-recovery.XXXXXXXX" | string collect)
     or exit 1
-    command tar --extract --gzip --no-same-owner --no-same-permissions --file=profile.tar.gz --directory="$recovery"
-    or fail "Recovery incomplete. Inspect $recovery before using it."
+    # GNU tar can warn about an unrestored attribute while returning success.
+    set -l messages (command env --unset=GZIP tar --extract --gzip --xattrs --xattrs-include='user.*' \
+        --no-same-owner --no-same-permissions --file=profile.tar.gz --directory="$recovery" 2>&1)
+    if test $status -ne 0; or test (count $messages) -gt 0
+        printf '%s\n' $messages >&2
+        fail "Recovery needs review. Inspect $recovery and the diagnostics above before using it."
+    end
     printf '%s\n' "$recovery"
 end
 

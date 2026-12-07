@@ -4,9 +4,30 @@ This guide follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## Unreleased
 
+## Revision 57 - 2026-12-06
+
+The guide covers game `v4.5.2` at commit `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`. The ZIP contains exactly **5 files** at its root — `Zero_Hour_Reforged_Guide.pdf`, `README.md`, `LICENSE`, `CHANGELOG.md` and `profile-backup.fish`. [Package contents](README.md#package-contents)
+
+### Added
+
+- Added a check for optional art already present in the staged overlay. The native build can fetch publisher-listed packs. Staged links can depend on the original checkout, so the update procedure checks their targets before retiring the old build.
+- Accepted map-only, replay-only and hotkey-only profiles when the files match the game’s layouts. A save-only profile remains supported.
+- Documented the custom-map folder rule with `Maps/Arena/Arena.map` and clarified which skirmish maps use their own player scripts. [Custom content, p. 13](Zero_Hour_Reforged_Guide.pdf#page=13)
+
+### Changed
+
+- Recorded subsecond modification times and Linux `user.*` extended attributes in new profile backups. The helper still restores earlier archives. It reports tar extraction diagnostics and identifies the recovered copy for inspection.
+- Gave PDF links readable descriptions and removed recurring decorative headers and folios from the logical reading order. The clickable contents controls stay available. [PDF and command checks](#revision-57-verification)
+
+### Fixed
+
+- Corrected how to find existing saves when a launcher uses a relative `ZH_USER_DATA_DIR`. The game can resolve that name under a different directory once startup changes to the retail root. [Active profile, p. 10](Zero_Hour_Reforged_Guide.pdf#page=10)
+- Guarded KDE shortcut installation and removal against a relative `XDG_DATA_HOME`. This keeps the menu helper from using a directory relative to the terminal. [Update and rollback, p. 16](Zero_Hour_Reforged_Guide.pdf#page=16)
+- Updated the test worksheet so either a direct byte comparison or a matching digest can record a successful HD-art transfer.
+
 ## Revision 56 - 2026-12-06
 
-Game `v4.5.2`, commit `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`. The ZIP contains exactly **5 files** at its root — `Zero_Hour_Reforged_Guide.pdf`, `README.md`, `LICENSE`, `CHANGELOG.md` and `profile-backup.fish`. [Package contents](README.md#package-contents)
+Game `v4.5.2`, commit `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`. The Revision 56 ZIP contained exactly **5 files** at its root — `Zero_Hour_Reforged_Guide.pdf`, `README.md`, `LICENSE`, `CHANGELOG.md` and `profile-backup.fish`. [Package contents](README.md#package-contents)
 
 ### Added
 
@@ -28,8 +49,8 @@ Game `v4.5.2`, commit `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`. The ZIP contai
 ### Fixed
 
 - Corrected the timing and effect of night. A match opens at noon and reaches its first dusk five game minutes later. At night the fog-clearing radius shrinks by 20% and weapon range stays the same. Quick Match, Play vs AI, Direct Strike, Apocalypse and Art of Defense lock the classic cycle off. [Guide p. 9, sources 89–90](Zero_Hour_Reforged_Guide.pdf#page=9)
-- Clarified the seven AI presets from Easy (800) to Insane (4,200). Computer income depends on difficulty, community maps use retail AI and campaigns retain their scripts. [Guide p. 9, sources 91–93 and 97](Zero_Hour_Reforged_Guide.pdf#page=9)
-- Corrected the Classic/Reforged and Red Alert Style defaults in the keyboard table and the command attachment. Key Grid uses its own scheme when Grid Keys is enabled. [Guide p. 8, sources 28, 30 and 95–96](Zero_Hour_Reforged_Guide.pdf#page=8)
+- Clarified the seven AI presets from Easy (800) to Insane (4,200). Computer income depends on difficulty and campaigns retain their scripts. Revision 57 clarifies the exception for maps with their own player scripts. [Guide p. 9, sources 91–93 and 97](Zero_Hour_Reforged_Guide.pdf#page=9)
+- Corrected the keyboard table and command sheet against the implemented controls. Classic and Key Grid have no production tabs. Reforged uses Ctrl+Q/W/E. Red Alert Style uses Q/W/E/R. The native Hotkeys panel offers Change, Clear and Default. The guide identifies the per-layout files for transferring bindings. [Guide p. 8](Zero_Hour_Reforged_Guide.pdf#page=8)
 - Added the LAN peer’s **Accept** action before the host starts the game. [Guide p. 11, source 99](Zero_Hour_Reforged_Guide.pdf#page=11)
 - Distinguished solo Play vs AI, which runs locally with a service-selected map, seed and opponent near the player’s Bot ELO, from relay-based Team vs AI, which uses a separate team rating. [Guide p. 12, source 98](Zero_Hour_Reforged_Guide.pdf#page=12)
 - Clarified that the replay and save switches accept filenames within the active profile, with optional extensions. [Guide p. 14, source 26](Zero_Hour_Reforged_Guide.pdf#page=14)
@@ -40,6 +61,10 @@ Game `v4.5.2`, commit `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`. The ZIP contai
 - Preserved the upstream `Release test` arguments in the low-memory test retry. The observer example pins both the map seed and the simulation seed. [Guide p. 14](Zero_Hour_Reforged_Guide.pdf#page=14)
 - Extended the six cover links across their gold page numbers and aligned the page 16 footer with the other interior pages.
 - Synchronized the online launch arguments, lightweight Git tag label and exact font copyright notice with their sources. The README now identifies optional command blocks and shows how to extract both companions.
+- Fixed the page 4 build check so Git’s preference to hide untracked files cannot make a modified checkout appear clean.
+- Changed the page 13 transfer check to compare two distinct files byte for byte. It reports a match only when the copies agree. The command sheet retains SHA-256 for comparison between computers.
+- Made the backup helper’s output independent of verbose shell aliases and kept fish startup messages out of the documented path captures. The checksum example now leaves the terminal in the extracted guide directory.
+- Corrected the accessibility coordinates for the cover photograph and four vector figures. Their tags now identify the areas that contain the artwork on the printed pages.
 
 ## Revision 55 - 2026-12-06
 
@@ -101,6 +126,19 @@ The ten-file distribution covered game `v4.5.2` at the same pinned commit as Rev
 
 Dates, file counts, page numbers and test results in these records apply to the named edition.
 
+### Revision 57 verification
+
+| Check | Result |
+| --- | --- |
+| Package | Tested the downloaded archive, matched both inventories against its five root entries and ran the README digest check on a fresh extraction. The license includes the embedded font notices and both full license texts. |
+| Reading and navigation | Rendered all 19 US Letter pages using Poppler and MuPDF. Checked 19 bookmarks, 25 named destinations, 63 internal and 116 external link annotations. All 16 tables, four vector figures, cover photograph and printable worksheet are retained. |
+| Accessibility | The PDF passed all 117,622 automated PDF/UA-1 checks in veraPDF 1.30.4. Checked the five figure bounds, readable annotation labels, table header associations and the interior folios. Manual screen-reader evaluation remains open. |
+| Commands and references | The 26 printed fish blocks and 17 additional examples passed syntax checks. All 73 printed command lines survived extraction. The two embedded text files matched their source copies. The source list contains 105 numbered references, with 58 paths checked against the pinned commit. Of the 47 other URLs, 45 returned HTTP 200. ModDB and SteamDB declined automated requests. |
+| Native tests | Two additional Debian x86-64 executables ran against pinned upstream code. Filesystem tests passed 165 checks covering overlay priority, writes outside the read-only overlays, directory listings, case resolution and read-only roots. The macOS-only variant skipped. HUD geometry and audio-mix policy tests passed 6,145 checks. These CPU tests exercised neither graphics nor sound devices. |
+| Runtime fixtures | Reproduced the effect of changing working directory on a relative profile override, the KDE helper’s relative data path, and an optional art link losing its target after relocation. Fixtures used temporary folders and stand-in archive files. |
+| Recovery | Tested a hidden save, hardlinks, fractional modification times and user metadata. An archive made by the previous helper also restored. Permissions on recovery remain private. |
+| Target checks | The complete game build on CachyOS, licensed gameplay, GPU rendering, physical audio, live multiplayer and a manual assistive-technology session require a suitable target system. |
+
 ### Edition comparison
 
 The review compared 41 distinct earlier guide texts spanning 318 PDF pages, then checked the 15-page Revision 55 separately. Repeat packages and two visually identical Revision 54 PDFs count once. The early editable Word guide and a separate 14-page line audit were also examined. Rendered pages distinguished working graphics from captions, table fragments and decorative rules.
@@ -122,14 +160,14 @@ The review compared 41 distinct earlier guide texts spanning 318 PDF pages, then
 
 | Check | Result |
 | --- | --- |
-| Navigation | 19 pages, 19 bookmarks, 25 named destinations, 63 internal links and 114 external link annotations. The six cover shortcuts include their printed page numbers. The chapter and four direct figure links land at their destinations, including two separate locations on p. 9. |
-| Artwork and tables | Four labeled vector figures with matching PDF/HTML alternatives, 16 semantic tables, and one historical JPEG. The embedded JPEG matches the archived photograph. SHA-256 `b51e41dbde03f04fa493ea44694ef776f537b84bf1a16be76835930ac542ee78`. |
-| PDF structure | The final PDF passed all 118,473 automated PDF/UA-1 checks in veraPDF 1.30.4. Earlier Revision 56 builds passed 117,963 and 118,257 checks. All six fonts are embedded Unicode subsets. Both final attachments match their source text byte for byte. |
-| Print and copy | All 19 pages rendered through Poppler and MuPDF. The review covered margins, figure labels, link rectangles, table columns and worksheet space. All 67 printed command lines survived extraction. The 26 printed fish blocks and 15 additional examples passed syntax checks. |
+| Navigation | 19 pages, 19 bookmarks, 25 named destinations, 63 internal links and 115 external link annotations. The six cover shortcuts include their printed page numbers. The chapter and four direct figure links land at their destinations, including two separate locations on p. 9. |
+| Artwork and tables | Four labeled vector figures with matching PDF/HTML alternatives, 16 semantic tables, and one historical JPEG. All five tagged figure bounds were checked against the artwork. The embedded JPEG matches the archived photograph. SHA-256 `b51e41dbde03f04fa493ea44694ef776f537b84bf1a16be76835930ac542ee78`. |
+| PDF structure | The final PDF passed all 118,479 automated PDF/UA-1 checks in veraPDF 1.30.4. The previous distribution passed 118,473 checks. All six fonts are embedded Unicode subsets. Both final attachments match their source text byte for byte. |
+| Print and copy | All 19 pages rendered through Poppler and MuPDF. The review covered margins, figure labels, link rectangles, table columns and worksheet space. All 71 printed command lines survived extraction. The 26 printed fish blocks and 15 additional examples passed syntax checks. |
 | Editable source | The publication audit reproduced all 19 page images from the HTML with WeasyPrint 70. The earlier copy edit changed pages 5, 12, 16 and 19. The final audit rendered all pages through Poppler and MuPDF, checked the cover’s clickable page numbers and measured the page 16 footer against the other interior pages. |
 | Engine and recovery | Pinned folder-selection and profile tests ran on Debian fixtures. The result was 11 tests, 138 checks and zero failures. The helper backed up and recovered disposable default, XDG and custom profiles, preserved hidden files and hardlinked saves, and rejected a corrupt archive before creating a recovery directory. A saved game survived both backup and restore with an inherited `TAR_OPTIONS=--exclude=Save`. |
-| Source references | The 99 entries include 52 references checked against files at the pinned Git commit, including their line ranges. Of the 47 other URLs, 45 returned HTTP 200 on direct checks. ModDB and SteamDB returned HTTP 403 to the automated client. Their listings were corroborated through indexed pages and the project FAQ. |
-| Five-file distribution | Both documented inventories match the archived filenames. The ZIP passed its integrity test. The README’s digest check passed on the extracted PDF and helper. The package example in the PDF attachment ran in the extracted directory. |
+| Source references | The 103 entries include 56 references checked against files at the pinned Git commit, including their line ranges. Of the 47 other URLs, 44 returned HTTP 200 on the final direct check. ModDB and SteamDB limited automated access, and GitHub’s API reached its rate limit. Git independently resolved the live tag to the documented commit. Indexed listings and the project FAQ corroborated the two third-party references. |
+| Five-file distribution | Both documented inventories match the archived filenames. The ZIP passed its integrity test. The README’s digest check passed on the extracted PDF and helper. The package example in the PDF attachment ran in the extracted directory. Tests exercised the build check with untracked files hidden, compared matching and mismatched copies of an art file, and restored a backup after the checksum check in the same terminal session. |
 | Target-machine checks | The native build stopped at its development dependency check. A complete CachyOS build, hardware rendering, licensed gameplay, HD art, live multiplayer and manual screen-reader use remain unverified. |
 
 The release retained the pinned build, asset discovery checks, fish commands, peer-scoped LAN rule, isolated recovery and old-build rollback from Revision 55.

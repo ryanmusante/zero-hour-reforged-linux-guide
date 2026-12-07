@@ -4,6 +4,10 @@
 
 The illustrated edition occupies 19 US Letter pages, including the cover, contents, figures, local test sheet and sources. It covers game v4.5.2 at commit 3248db55c8edbf7a3dc4b9ff9e497d9944f0f451.
 
+### Five-file distribution
+
+The ZIP contains the guide PDF, README, license, changelog and fish backup helper at its root. The PDF and helper retain their audited Revision 56 bytes. The PDF’s Attachments panel contains the command sheet and numbered source index. The license file includes the embedded fonts’ copyright notice and license. [Package contents and verification](README.md)
+
 ### Historical comparison
 
 The review compared 41 distinct earlier guide texts spanning 318 PDF pages, then checked the 15-page Revision 55 separately. Repeat packages and two visually identical Revision 54 PDFs count once. The early editable Word guide and a separate 14-page line audit were also examined. Rendered pages distinguished working graphics from captions, table fragments and decorative rules.
@@ -23,10 +27,10 @@ The review compared 41 distinct earlier guide texts spanning 318 PDF pages, then
 
 ### Technical corrections
 
-- Checked the historical chart against the game timer. A match opens at noon and reaches its first dusk five game minutes later. At night the fog-clearing radius shrinks by 20%. Weapon range stays the same. Quick Match, Play vs AI, Direct Strike, Apocalypse and Art of Defense lock the classic cycle off. [Sources 89–90](Sources.txt)
-- Verified the seven AI presets from Easy 800 to Insane 4,200. Computer income depends on difficulty, community maps use retail AI, and campaigns retain their scripts. [Sources 91–93 and 97](Sources.txt)
-- Corrected the defaults for Classic/Reforged and Red Alert Style in both the keyboard table and the command companion. Key Grid uses its own scheme while Grid Keys is enabled. [Sources 28, 30 and 95–96](Sources.txt)
-- Added the LAN peer’s **Accept** action before the host starts the game. Online Play vs AI starts a local skirmish with a map, seed and rating supplied by the service. Replay and save switches take filenames within the active profile, with optional extensions. [Sources 26 and 98–99](Sources.txt)
+- Checked the historical chart against the game timer. A match opens at noon and reaches its first dusk five game minutes later. At night the fog-clearing radius shrinks by 20%. Weapon range stays the same. Quick Match, Play vs AI, Direct Strike, Apocalypse and Art of Defense lock the classic cycle off. [Sources 89–90, guide p. 9](Zero_Hour_Reforged_Guide.pdf#page=9)
+- Verified the seven AI presets from Easy 800 to Insane 4,200. Computer income depends on difficulty, community maps use retail AI, and campaigns retain their scripts. [Sources 91–93 and 97, guide p. 9](Zero_Hour_Reforged_Guide.pdf#page=9)
+- Corrected the defaults for Classic/Reforged and Red Alert Style in both the keyboard table and the command companion. Key Grid uses its own scheme while Grid Keys is enabled. [Sources 28, 30 and 95–96, guide p. 8](Zero_Hour_Reforged_Guide.pdf#page=8)
+- Added the LAN peer’s **Accept** action before the host starts the game. Online Play vs AI starts a local skirmish with a map, seed and rating supplied by the service. Replay and save switches take filenames within the active profile, with optional extensions. [Sources 26 and 98–99, guide p. 19](Zero_Hour_Reforged_Guide.pdf#page=19)
 - Retained the release pin, asset discovery checks, fish commands, peer-scoped LAN firewall rule, isolated backup recovery and old-build rollback from Revision 55.
 
 ### Verification
@@ -35,9 +39,9 @@ The review compared 41 distinct earlier guide texts spanning 318 PDF pages, then
 | --- | --- |
 | Navigation | 19 pages and 19 bookmarks. All chapter links and the four direct figure links land at their intended destinations, including two different positions on p. 9. |
 | Artwork and tables | Four labelled vector figures with matching PDF/HTML alternatives, 16 semantic tables, and one historical JPEG. The source JPEG’s SHA-256 is b51e41dbde03f04fa493ea44694ef776f537b84bf1a16be76835930ac542ee78. |
-| PDF structure | veraPDF 1.30.4 passed its automated PDF/UA-1 profile with zero failed checks. All six fonts are embedded Unicode subsets. Both attachments match the loose companions byte for byte. |
+| PDF structure | veraPDF 1.30.4 passed its automated PDF/UA-1 profile with zero failed checks. All six fonts are embedded Unicode subsets. Both attachments matched the full distribution’s source and command files byte for byte. |
 | Print and copy | All 19 pages rendered through Poppler and MuPDF. The review covered margins, figure labels, link rectangles, table columns and worksheet space. All 67 printed command lines survived extraction. The 26 printed fish blocks and 14 extra examples passed syntax checks. |
-| Editable source | WeasyPrint 70 rebuilt the shipped HTML with both attachments. The resulting 19 page images matched the distributed PDF in a page-by-page rendering comparison. |
+| Editable source | During the publication audit, WeasyPrint 70 rebuilt the HTML edition with both attachments. The resulting 19 page images matched the distributed PDF in a page-by-page rendering comparison. |
 | Engine and recovery | Pinned folder-selection and profile tests ran on Debian fixtures. The result was 11 tests, 138 checks and zero failures. The helper backed up and recovered a disposable profile, preserved the original and rejected a corrupt archive. |
 | Target-machine checks | The native build stopped at its development dependency check. A complete CachyOS build, hardware rendering, licensed gameplay, HD art, live multiplayer and manual screen-reader use remain unverified. |
 

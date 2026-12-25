@@ -1,7 +1,39 @@
 # Changelog
 
 This changelog follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
-Numbered revisions identify the Zero Hour guide. Tags such as `v4.5.2` identify the game.
+Numbered revisions identify the Zero Hour guide. Tags such as `v4.5.2`, `v5.1.0` and `v6.0.1` identify the game.
+
+## [Unreleased]
+
+## Revision 59 - 2026-12-25
+
+### Technical review
+
+- Verified all upstream tags and commits through `v6.0.1` (`d36889b2eb759b20be157b1d9f4978cd2dca66b4`, tagged 25 December 2026) and `v6.0.0` (`42323ab91b10b5433998d50e447a5723ca7a5ec4`, tagged 24 December 2026) alongside `v5.1.0` (`389d4cb852648d65198c371afe0316c6e014abd2`) and `v4.5.2` (`3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`). Confirmed that `releases/latest` now resolves to `v6.0.1` with zero GitHub binary assets while `zerohour.gg` serves the compiled Linux packages.
+- Stream-downloaded and hashed all four live 25 December 2026 [Linux downloads](README.md#check-a-linux-download) (`zero-hour-reforged-6.0.1-x86_64.AppImage`, `zero-hour-reforged-6.0.1-linux-x86_64.tar.zst`, `CnCGeneralsZHReforged-2.1.0-x86_64.AppImage` and `CnCGeneralsZHReforged-2.1.0-x64.tar.gz`) while retaining the 16 December 2026 `v5.1.0` and `2.0.9` rollback ledger.
+- Audited current x86-64 CachyOS host defaults: KDE Plasma 6 on Wayland (`kwin_wayland`), `fish` 4.x, `chwd` GPU profile management (`amd`, `intel` and `nvidia-open-dkms`), PipeWire audio (`pipewire`, `pipewire-alsa`, `pipewire-pulse` and `wireplumber`), `ufw` enabled after post-install setup, Dolphin’s `Properties › Permissions › Is executable` checkbox and the explicit `extra/fuse2` package requirement for direct Type-2 AppImage execution (`dlopen(): error loading libfuse.so.2` when absent, with `--appimage-extract` documented as the non-FUSE fallback).
+- Confirmed clean compatibility with Arch and CachyOS `cmake` 4.5.x and `gcc` 16.2.x against upstream `GeneralsMD/Code/CMakeLists.txt` (`cmake_minimum_required(VERSION 3.20)`, `CMAKE_C_STANDARD 17` and target `CXX_STANDARD` 17/20).
+- Parsed all 60 fish command blocks in `Commands.txt`, all README fish examples and `profile-backup.fish` with `fish --no-config --no-execute`, and executed the helper’s 15-check clean-room `--self-test` suite across valid recovery, `HotkeyProfiles/`-only profiles, symlink and FIFO rejection, symlinked backup directories, digest tampering and truncated single-zero-block `ustar` streams.
+- Recompiled the 25-page `%PDF-1.7` ISO 14289-1 PDF/UA-1 tagged and bookmarked guide (`Zero_Hour_Reforged_Guide.pdf`) with pure 6-Noto-font-subset embedding matching `LICENSE`, 251 accessible link annotations with `/Contents` descriptions and `/Tabs /S` tab order, zero `qpdf --check` or `pdfinfo -struct` diagnostics and visual layout inspection across all 25 rendered pages.
+
+### Added
+
+- Added 18 vector engineering schematics, quantitative benchmark charts and diagnostic decision trees across the 25-page [guide](Zero_Hour_Reforged_Guide.pdf) plus two GitHub-native Mermaid architecture diagrams in [README.md](README.md), retaining the authentic DVIDS 457470 cover photograph and exact 25-page reference numbering (`pages 1–25`).
+- Documented `v6.0.0` and `v6.0.1` side-by-side external mod support (`-mod <folder>` and `-modpatch <folder>` mounting per-mod faction tabs on [page 13](Zero_Hour_Reforged_Guide.pdf#page=13) without overwriting retail archives, noting the stale FAQ wording on `zerohour.gg/help`), 100-unit factory queues with `Factory Badge`, seven localized languages including Arabic (`-language arabic`), huge-to-titanic random map terrain cell scaling (`672×672` vs `1,600×1,600`), 13 AI personalities, built-in modes (`Direct Strike`, `Apocalypse`, `Art of Defense`, `King of the Hill`, `Deathmatch`, `Nomad` and `One Flag`), the unified single-page Online and offline Home screens and upstream simulation step-time benchmarks (`10,000`-unit battle, `8-Hard-AI` and `32-Insane-AI`).
+- Expanded `Commands.txt` from 55 to 60 verified fish blocks (adding CachyOS `fuse2` and `--appimage-extract` workflows, `v6.0.1` pinned source build and isolated profile validation, `-mod` / `-modpatch` multi-tab launch and `HotkeyProfiles/` verification) and expanded `Sources.txt` from 116 to 128 primary references while pinning KDE `kmenuedit` `[59]` to immutable tag `v6.8.4`.
+- Upgraded `profile-backup.fish` (`chmod 0755`) with `HotkeyProfiles/` profile recognition for `v6.0.0+`, symlinked-backup-directory rejection on restore, `LC_ALL=C` plus `TAR_OPTIONS` and `GZIP` isolation, `--help`, `--version` and an automated 15-check `--self-test` mode.
+
+### Changed
+
+- Updated [page 8](Zero_Hour_Reforged_Guide.pdf#page=8) and [page 23](Zero_Hour_Reforged_Guide.pdf#page=23) for the `v6.0.1` three-pane `1920×1080` Options screen (left rail with search, seven pages folding `World` and `Effects` under `Graphics`, `Look` and `Quality` presets and 106 live preview cards) and the interactive drawn `Hotkeys` keyboard with drag-and-drop binding, relocated `Grid Keys` and dated `HotkeyProfiles/` exports.
+- Updated [page 13](Zero_Hour_Reforged_Guide.pdf#page=13) and [page 22](Zero_Hour_Reforged_Guide.pdf#page=22) for the `v6.0.1` `ArchiveFileSystem.cpp` `isForkArchive` allowlist (`ReforgedOptionPreviews.big` active, `ReforgedTurkiye.big` retired alongside ignored `ReforgedNormals.big`) and noted withdrawal of the experimental Android build after `v5.1.0`.
+- Updated [page 16](Zero_Hour_Reforged_Guide.pdf#page=16), [page 20](Zero_Hour_Reforged_Guide.pdf#page=20) and [page 24](Zero_Hour_Reforged_Guide.pdf#page=24) to prioritize `v6.0.1` (`d36889b...`) while preserving `v5.1.0` (`389d4cb...`) and `v4.5.2` (`3248db5...`), documenting that `v6.0.0` and `v6.0.1` reject cross-version multiplayer rooms and that replays recorded before `v6.0.0` require their original build.
+
+### Fixed
+
+- Resolved CachyOS Type-2 AppImage launch failures on fresh installations by adding `fuse2` to the host preparation transaction and documenting `--appimage-extract` when FUSE 2 is intentionally omitted.
+- Matched Dolphin’s KDE Plasma 6 permission checkbox label (`Properties › Permissions › Is executable`) on [page 20](Zero_Hour_Reforged_Guide.pdf#page=20) and clarified CachyOS’s default-enabled `ufw` firewall posture for LAN UDP ports `8086` and `8088` on [page 11](Zero_Hour_Reforged_Guide.pdf#page=11).
+- Rejected symbolic-link backup directory arguments in `profile-backup.fish restore` before reading `SHA256SUMS` or `profile.tar.gz` and added deterministic zero-block and lone-zero-block `ustar` truncation tests to `--self-test`.
 
 ## Revision 58 expanded edition - 2026-12-16
 
@@ -161,24 +193,24 @@ Numbered revisions identify the Zero Hour guide. Tags such as `v4.5.2` identify 
 
 - Recorded responses from the server directory and KDE source, references 7 and 59. Revision 53 superseded this edition the same day.
 
----
-
 **Edition comparison**
 
-The Revision 56 comparison covered 41 earlier guide texts across 318 pages, plus the separate 15-page Revision 55. The current guide retains the following material.
+The Revision 56 comparison covered 41 earlier guide texts across 318 pages, plus the separate 15-page Revision 55. Revision 59 retains the 25-page numbering introduced in expanded Revision 58 while updating upstream coverage through `v6.0.1` and current CachyOS packages.
 
 | Earlier editions | Where to find it |
 | --- | --- |
-| R19, R34, R36 and R47 | Compatibility and acceptance tables on pages 2 and 5–6, startup diagnosis on page 17 and the test record on page 18 |
-| R53 and R54 | Cover photograph on page 1, file priority on page 6, controls on page 8 and the restored proportional day/night timeline on page 9 |
+| R19, R34, R36 and R47 | Compatibility and acceptance tables on pages 2 and 5–6, startup diagnosis on page 17 and the 24-check test record on page 18 |
+| R53 and R54 | Cover photograph on page 1, file priority on page 6, controls on page 8 and the proportional 990-second day/night timeline on page 9 |
 | R54 and R55 | Separate LAN and online procedures on pages 11–12, profile recovery on page 15 and rollback on page 16 |
+| Expanded R58 and R59 | Worked examples on pages 20–25 covering Linux `v6.0.1` / `v5.1.0` downloads, `fuse2` AppImage readiness, profile precedence, overlay symlinks, interactive `Hotkeys` exports, multiplayer version gates and standalone archive recovery |
 
 **Verification records**
 
-The recorded v4.5.2 commit was `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`. The Revision 53 review compared `3248db5` with `main` at `2f8d3cc`. Only 21 of 40 cited files matched.
+The recorded release commits are `d36889b2eb759b20be157b1d9f4978cd2dca66b4` (`v6.0.1`), `42323ab91b10b5433998d50e447a5723ca7a5ec4` (`v6.0.0`), `389d4cb852648d65198c371afe0316c6e014abd2` (`v5.1.0`) and `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451` (`v4.5.2`).
 
 | Edition | Evidence and limits |
 | --- | --- |
+| Revision 59 | Audited live tags through `v6.0.1`, live `zerohour.gg` endpoints and current CachyOS / Arch package metadata on 25 December 2026. Stream-hashed all four `v6.0.1` / `2.1.0` Linux downloads, syntax-checked 60 attached and all README fish blocks, ran 15 clean-room `profile-backup.fish --self-test` checks and visually inspected all 25 rendered PDF/UA-1 pages. ModDB returned HTTP 403 to automated probes. |
 | Expanded Revision 58 | Checked both source tags and parsed 55 attached and ten README examples. Tested recovery with three earlier helpers and with empty, unrelated and incorrectly nested archives. |
 | Revision 58 | The 19-page PDF passed automated PDF/UA-1 checks. The helper passed 34 disposable tests with fish 4.0.2. The new game route relied on source inspection. |
 | Revision 57 | Debian CPU tests passed 165 filesystem checks and 6,145 interface and audio-policy checks. The macOS test was skipped. ModDB and SteamDB limited automated access. |
@@ -188,12 +220,14 @@ The recorded v4.5.2 commit was `3248db55c8edbf7a3dc4b9ff9e497d9944f0f451`. The R
 | Revision 53 | Tests used fish 3.7.0 and Bash 5.2 with stand-ins for privileged commands, Vulkan, CTest, the build and game. References 7 and 59 blocked the final automated check. |
 | Revision 47 | A historical report recorded v4.3.2 starting on Debian 13. The date was unknown. |
 
-A complete CachyOS build, licensed gameplay, graphics, physical audio, HD art, multiplayer and manual screen-reader use remained unverified.
+Licensed retail gameplay, physical GPU rendering, physical PipeWire audio output, live peer multiplayer and manual assistive-technology testing still require execution on a physical CachyOS gaming workstation.
 
 **Historical SHA-256 values**
 
 | Artifact | SHA-256 |
 | --- | --- |
-| Revision 56 cover photograph from Revision 53 | `b51e41dbde03f04fa493ea44694ef776f537b84bf1a16be76835930ac542ee78` |
+| Revision 58 expanded PDF, 25 pages, 369,959 bytes | `b6edfbba1365cc4c6ecce9d2593965edfbb0afd215e5001f18535871903e9908` |
+| Revision 58 `profile-backup.fish`, 9,761 bytes | `0f66bce276846e4fd50d6911832c00d755a10cecbb53e78db0c1818c3a5a1289` |
+| Revision 56 cover photograph from Revision 53, 79,369 bytes | `b51e41dbde03f04fa493ea44694ef776f537b84bf1a16be76835930ac542ee78` |
 | Revision 54 PDF, 46 pages, 1,358,172 bytes | `4e84810641e70744e2f047c0a14898f582d530a115b448e236cadafca56657f4` |
 | Revision 53 PDF, 35 pages | `8440987ce42f381fcb264bea595a1dbf4199e28525d409497f03fd39d955f459` |

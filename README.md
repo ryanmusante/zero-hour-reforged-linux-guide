@@ -10,17 +10,6 @@ You need licensed retail archives for both **Zero Hour** (`INIZH.big`) and the o
 
 ## Choose an installation
 
-```mermaid
-flowchart LR
-    Backup["1. Close game & run profile-backup.fish backup"] --> Route{"2. Choose CachyOS route"}
-    Route -->|"Standalone binary"| App["zero-hour-reforged-6.0.1 AppImage (+ fuse2) or tar.zst"]
-    Route -->|"Auto-updating launcher"| Launch["CnCGeneralsZHReforged-2.1.0 AppImage or tar.gz"]
-    Route -->|"Pinned source checkout"| Src["git checkout v6.0.1 (d36889b) or v5.1.0 (389d4cb)"]
-    App --> Test["3. Validate in isolated ZH_USER_DATA_DIR"]
-    Launch --> Test
-    Src --> Test
-    Test --> Play["4. Confirm named save across restart"]
-```
 
 | Goal | Start here |
 | --- | --- |
@@ -138,7 +127,7 @@ Keep these five files together in the same directory.
 | File | Mode | Purpose |
 | --- | :---: | --- |
 | [Zero_Hour_Reforged_Guide.pdf](Zero_Hour_Reforged_Guide.pdf) | `0644` | 25-page `%PDF-1.7` ISO 14289-1 PDF/UA-1 engineering guide with 18 vector diagrams and charts, 24-check test sheet and embedded `Commands.txt` + `Sources.txt` |
-| [README.md](README.md) | `0644` | Installation routing, live download digests, CachyOS readiness, Mermaid diagrams and profile recovery runbook |
+| [README.md](README.md) | `0644` | Installation routing, live download digests, CachyOS readiness, benchmark tables and profile recovery runbook |
 | [LICENSE](LICENSE) | `0644` | Creative Commons Attribution 4.0 International license for the guide and helper plus SIL Open Font License 1.1 notices for the six embedded Noto font subsets |
 | [CHANGELOG.md](CHANGELOG.md) | `0644` | Keep a Changelog 1.1.0 revision history (`Revisions 52–59`), edition comparison, verification matrix and historical SHA-256 ledger |
 | [profile-backup.fish](profile-backup.fish) | `0755` | Audited `fish` utility (`path`, `backup`, `restore`, `--self-test`, `--help`, `--version`) for locating, archiving and restoring profiles |
@@ -209,7 +198,7 @@ Inside the extracted `zero-hour-reforged-linux-guide-main` directory, verify all
 printf '%s\n' \
     '2594a965de60bf842b382e7debdfaf422ddbd2dd7b2f57aacc54206fb1a3681a  Zero_Hour_Reforged_Guide.pdf' \
     'c0efd641d3974f0e582b9463d84819d2526fd85af2a5753cc23bb5807a219476  profile-backup.fish' \
-    '3f91aff896c2356492501d5d213f564513088f63ac4cb7df276b4a50df9f5ac4  CHANGELOG.md' \
+    '87e779b8094b32f80fe294ca913e8b69c2d51de0a7f8a3933900a03fc9902f3b  CHANGELOG.md' \
     'a76f0ebbf35b00596d8302da5b8727296f487e4ddf619afd816fafbc88ae987c  LICENSE' | sha256sum --check --strict -
 ```
 
@@ -224,15 +213,6 @@ LICENSE: OK
 
 ## Back up and restore a profile
 
-```mermaid
-flowchart TD
-    Env["Resolve profile path: ZH_USER_DATA_DIR -> XDG_DATA_HOME -> ~/.local/share"] --> Gate1["Reject trailing backslash, symlinks, FIFOs & unrecognized folders"]
-    Gate1 -->|"backup"| Tar["Create mode-0700 ~/zh-backups/TIMESTAMP.XXXXXX with xattrs & TAR_OPTIONS/GZIP cleared"]
-    Tar --> Diff["Verify live match via tar --diff & write single-line SHA256SUMS"]
-    Gate1 -->|"restore BACKUP_DIR"| Check["Reject symlinked dir, verify strict SHA256SUMS, gzip -t & GNU tar 1.34/1.35 EOF blocks"]
-    Check --> Audit["Audit member types (regular files, dirs & hard links only) before extraction"]
-    Audit --> Extract["Extract into mode-0700 ~/zh-recovery.XXXXXXXX & re-verify profile markers"]
-```
 
 After the first game run creates the profile, quit the game completely. Run `profile-backup.fish` as your normal desktop user with the exact same exported profile variables (`ZH_USER_DATA_DIR` or `XDG_DATA_HOME`) used to launch the game. Passing `fish -N` skips interactive startup files so greeting text cannot pollute captured paths. Use forward slashes in custom paths: upstream [`EarlyOptions.h`](https://github.com/olcayseygan/CnCGeneralsZH-Reforged/blob/d36889b2eb759b20be157b1d9f4978cd2dca66b4/GeneralsMD/Code/GameEngine/Include/Common/EarlyOptions.h) strips trailing backslashes, whereas Linux treats `\` as a literal filename character, so the helper halts on that ambiguity. If an older launcher passed a relative `ZH_USER_DATA_DIR`, check under both the launch working directory and the retail root ([page 21](Zero_Hour_Reforged_Guide.pdf#page=21)).
 
